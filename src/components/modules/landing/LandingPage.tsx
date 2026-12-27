@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { useApp } from '../../../context/AppContext';
+import { useLanguage } from '../../../context/LanguageContext';
 import { UserRole } from '../../../types';
 import {
   Sparkles,
@@ -23,11 +24,13 @@ import {
   Clock,
   QrCode,
   Smile,
-  Award
+  Award,
+  Globe
 } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
-  const { setRole, setIsLandingPage, openAuthModal } = useApp();
+  const { openAuthModal } = useApp();
+  const { language, setLanguage, availableLanguages, t } = useLanguage();
   const [activeShowcaseTab, setActiveShowcaseTab] = useState<'wellness' | 'transport' | 'academics' | 'sos'>('wellness');
 
   const handleLaunchRole = (role: UserRole) => {
@@ -73,14 +76,30 @@ export const LandingPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Top Navbar Actions: Sign In & Sign Up */}
-        <div className="flex items-center gap-3">
+        {/* Top Navbar Actions: Language Switcher, Sign In & Sign Up */}
+        <div className="flex items-center gap-2.5">
+          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-2 rounded-2xl bg-white border border-purple-100 shadow-sm text-xs">
+            <Globe className="w-3.5 h-3.5 text-[#7C3AED]" />
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value as any)}
+              aria-label="Select site language"
+              className="bg-transparent font-extrabold text-[#1E1B4B] focus:outline-none cursor-pointer text-xs"
+            >
+              {availableLanguages.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.nativeName}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <button
             onClick={() => openAuthModal('signin')}
             className="px-4 py-2.5 rounded-2xl bg-white hover:bg-purple-50 text-[#1E1B4B] border border-purple-100 text-xs font-extrabold transition-all flex items-center gap-2 cursor-pointer shadow-sm"
           >
             <LogIn className="w-3.5 h-3.5 text-[#7C3AED]" />
-            <span>Sign In</span>
+            <span>{t('nav.signIn', 'Sign In')}</span>
           </button>
 
           <motion.button
@@ -90,7 +109,7 @@ export const LandingPage: React.FC = () => {
             className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#9333EA] hover:from-[#6D28D9] hover:to-[#7E22CE] text-white text-xs font-extrabold shadow-md glow-purple transition-all flex items-center gap-2 cursor-pointer"
           >
             <UserPlus className="w-4 h-4" />
-            <span>Sign Up Free</span>
+            <span>{t('nav.signUp', 'Sign Up Free')}</span>
           </motion.button>
         </div>
       </nav>
@@ -104,18 +123,18 @@ export const LandingPage: React.FC = () => {
       >
         <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-100/80 border border-purple-200 text-[#7C3AED] text-xs font-extrabold shadow-xs">
           <Sparkles className="w-4 h-4 text-[#7C3AED] animate-spin-slow" />
-          <span>EDUSYNC AI ECOSYSTEM • SMART LEARNING, SAFETY & WELLBEING</span>
+          <span>{t('landing.badge', 'EDUSYNC AI ECOSYSTEM • SMART LEARNING, SAFETY & WELLBEING')}</span>
         </motion.div>
 
         <motion.h1 variants={itemVariants} className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#1E1B4B] max-w-5xl mx-auto leading-[1.1]">
-          Connected Learning & <br className="hidden sm:inline" />
+          {t('landing.heroTitle1', 'Connected Learning &')} <br className="hidden sm:inline" />
           <span className="bg-gradient-to-r from-[#7C3AED] via-[#9333EA] to-[#C084FC] bg-clip-text text-transparent">
-            Smart School Ecosystem
+            {t('landing.heroTitle2', 'Smart School Ecosystem')}
           </span>
         </motion.h1>
 
         <motion.p variants={itemVariants} className="text-purple-900/80 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed font-medium">
-          Empowering students with level-up learning quests, AI Study Buddies, live bus GPS tracking, digital gate passes, and 24/7 mental wellness care.
+          {t('landing.heroDesc', 'Empowering students with smart homework & tests, AI Study Buddies, live bus GPS tracking, digital gate passes, and 24/7 mental wellness care.')}
         </motion.p>
 
         {/* Action Buttons: Sign Up & Person Live Demo */}
@@ -127,7 +146,7 @@ export const LandingPage: React.FC = () => {
             className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#9333EA] hover:from-[#6D28D9] text-white font-extrabold text-sm shadow-lg glow-purple transition-all flex items-center gap-2.5 cursor-pointer"
           >
             <UserPlus className="w-4 h-4" />
-            <span>Sign Up for Free</span>
+            <span>{t('nav.signUp', 'Sign Up for Free')}</span>
             <ArrowRight className="w-4 h-4" />
           </motion.button>
 
@@ -136,19 +155,19 @@ export const LandingPage: React.FC = () => {
             className="px-8 py-4 rounded-2xl bg-white hover:bg-purple-50 text-[#1E1B4B] border border-purple-200 font-extrabold text-sm transition-all flex items-center gap-2 shadow-sm cursor-pointer"
           >
             <LogIn className="w-4 h-4 text-[#7C3AED]" />
-            <span>Sign In to Account</span>
+            <span>{t('nav.signIn', 'Sign In to Account')}</span>
           </button>
         </motion.div>
 
         {/* Quick Person Launch Buttons */}
         <motion.div variants={itemVariants} className="pt-4 space-y-3">
-          <p className="text-xs font-extrabold text-purple-600 uppercase tracking-wider">Select person to test live portal:</p>
+          <p className="text-xs font-extrabold text-purple-600 uppercase tracking-wider">{t('landing.selectPerson', 'Select person to test live portal:')}</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {[
-              { role: 'student', label: 'Student Portal (Level 5 Learner)', icon: <GraduationCap className="w-4 h-4 text-[#7C3AED]" /> },
-              { role: 'parent', label: 'Parent Portal (Priya Sharma)', icon: <User className="w-4 h-4 text-emerald-600" /> },
-              { role: 'teacher', label: 'Educator Desk (Mrs. Sharma)', icon: <ShieldCheck className="w-4 h-4 text-[#9333EA]" /> },
-              { role: 'admin', label: 'Admin Command', icon: <School className="w-4 h-4 text-amber-600" /> }
+              { role: 'student', label: t('nav.studentPortal', 'Student Portal'), icon: <GraduationCap className="w-4 h-4 text-[#7C3AED]" /> },
+              { role: 'parent', label: t('nav.parentPortal', 'Parent Portal'), icon: <User className="w-4 h-4 text-emerald-600" /> },
+              { role: 'teacher', label: t('nav.teacherPortal', 'Teacher Portal'), icon: <ShieldCheck className="w-4 h-4 text-[#9333EA]" /> },
+              { role: 'admin', label: t('nav.adminPortal', 'Admin Command'), icon: <School className="w-4 h-4 text-amber-600" /> }
             ].map((item) => (
               <motion.button
                 key={item.role}
@@ -371,7 +390,7 @@ export const LandingPage: React.FC = () => {
       <footer className="relative z-20 border-t border-slate-200 max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 font-medium gap-4">
         <div className="flex items-center gap-2">
           <HeartPulse className="w-4 h-4 text-[#4F7CFF] animate-pulse" />
-          <span className="font-extrabold text-[#1E293B]">EduPulse AI System</span>
+          <span className="font-extrabold text-[#1E293B]">EduSync AI System</span>
           <span>© 2026 Smart School Platform</span>
         </div>
         <div className="flex items-center gap-4">

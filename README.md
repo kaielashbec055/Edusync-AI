@@ -4,45 +4,61 @@
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-20.0-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-4.18-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![Prisma](https://img.shields.io/badge/Prisma-5.0-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
+[![Express](https://img.shields.io/badge/Express-4.21-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![Prisma](https://img.shields.io/badge/Prisma-5.20-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.0-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion/)
 
 > **Tagline**: *Every Child. Every Moment. Connected.*
+
+DEMO VIDEO LINK : https://drive.google.com/file/d/1Xbd5KgqhpMXlXjV4QaQ_L0top3oUjqRf/view?usp=sharing
 
 ---
 
 ## 🚨 The Problem
 
 Traditional educational ERP systems suffer from several critical shortcomings:
-1. **Disconnected Persons & Siloed Communication**: Parents, students, teachers, and admins use separate fragmented tools or offline paper systems, creating communication delays and lack of transparency.
-2. **Student Disengagement & Homework Tracking Confusion**: Conventional learning platforms mix up homework with formal exams and lack clean submission tracking, overdue alerts, and direct upload capabilities.
+1. **Disconnected Persons & Siloed Communication**: Parents, students, teachers, and admins use separate fragmented tools, creating delays and lack of transparency.
+2. **Homework vs. Assessment Confusion**: Platforms mix homework with formal exams and lack clean submission tracking, teacher draft generation, and privacy controls.
 3. **Safety & Transport Anxiety**: Parents lack real-time visibility into their child's school bus location, trip status, or gate check-out validation.
-4. **Opaque Academic & Wellness Insights**: Parents rarely receive diagnostics explaining *why* their child feels down or early warnings on subject decline until report cards arrive months later.
-5. **Static Fee Portals**: Tuition fees don't adjust cleanly based on student standard/grade, complicating multi-child payments.
+4. **Opaque Academic, Attendance & Wellness Insights**: Parents rarely receive structured attendance dropdowns, diagnostics explaining *why* their child feels down, or early warnings on subject decline.
+5. **Static Fee Portals & Monolingual UI**: Fees don't adjust per student standard, and non-English speakers are left behind.
 
 ---
 
 ## 💡 The Proposed Solution: EduSync AI
 
-**EduSync AI** is a unified, full-stack, AI-driven School Enterprise Resource Planning (ERP) platform and student ecosystem designed to connect every stakeholder in real time.
+**EduSync AI** is a unified, full-stack, AI-driven School ERP platform connecting Students, Parents, Teachers, and Admins in real time.
 
-### Key Highlights & Innovations:
-- **Soft Lavender 3D Claymorphic UI**: Premium, responsive user experience optimized for desktop/tablet viewports.
-- **Role-Based Onboarding & Profile Creation**: Comprehensive profile setup for all 4 person types (Student, Parent, Teacher, Admin) with instant bypass for returning users (*"Already an existing user? Click here to enter Dashboard"*).
-- **Multi-Language Localization Engine**: Dedicated language onboarding screen and live settings language switcher supporting English, Telugu, Hindi, Tamil, and Malayalam with universal synchronization across all UI blocks.
-- **Student Dashboard — Dedicated Homework & Tests Columns**:
-  - **Homework Block**: Pending, submitted, and overdue homework lists, teacher details, due dates, and modal submission with file attachment upload.
-  - **Tests & Assessments Block**: Clean separation between homework and exams supporting Unit Tests, Home Tests, Class Tests, Weekly/Monthly Tests, Model Exams, and Internal Assessments with teacher publishing privacy controls.
-  - **Floating Pending Homework Window**: One-click floating modal launched directly from the top summary card.
-- **Parent Dashboard — Central Academic Progress Report & Wellness Telemetry**:
-  - **Academic Progress Dossier**: Homework completion percentages, subject-wise status, test trends, teacher remarks, parent notifications, and downloadable monthly PDF reports.
-  - **Child Wellness Diagnostic Report**: Root-cause analysis explaining emotional dips (triggers, symptoms, AI diagnostic assessments, and parent guidance recommendations).
-  - **Multi-Child Standard-Based Fee Portal & Receipts**: Dynamic standard-based fees (8th Std: $1,050, 5th Std: $880, 2nd Std: $630) with multi-child selector and printable official receipts.
-- **24/7 Universal AI Study Buddy**: Embedded AI assistant tailored for every person (Student, Parent, Teacher, Admin).
-- **Live Bus Telemetry GPS Tracking**: Real-time vehicle location, speed monitoring, ETA updates, and route timeline.
-- **Digital Gate Pass & Security**: QR-code validation for student checkout with instant parent push notification dispatch.
+### Key Highlights & Latest Enhancements:
+- **Clean Authentication & 4-Role Quick Demo Access**:
+  - Sign In and Register forms start empty (no pre-filled credentials) with show/hide password toggle.
+  - **Quick Demo Access** buttons for all 4 roles (**Student Demo**, **Parent Demo**, **Teacher Demo**, **Admin Demo**) that enter each dashboard straight.
+  - Profile onboarding displays two clear choice blocks: **Already Registered → Enter Dashboard** and **Are You a New User? → Create New Profile**.
+- **Site-Wide 5-Language Localization Engine**:
+  - Live language switcher in **Settings** and on the **Landing Page** supporting **English, Telugu (తెలుగు), Hindi (हिन्दी), Tamil (தமிழ்), and Malayalam (മലയാളം)**.
+  - Persists across sessions via `localStorage` and updates menus, navbar, landing page, dashboards, and AI assistant labels.
+- **Role-Specific Notifications Center**:
+  - Dedicated **Notifications** block in the **Menu** for all 4 roles with unread badges.
+  - Clicking any notification marks it read and navigates directly to its source block (e.g., *Homework & Tests*, *Attendance Marker*, *Fee Portal & Receipts*, *Safety & Bus Tracker*, *Academic Progress Report*).
+- **Student Portal — Homework, Tests & Dropdown Attendance Report**:
+  - Dual dedicated columns for **Homework Assignments** (submission modal + file attachment) and **Tests & Assessments** (Class, Unit, Weekly, Monthly, Home, Model, Internal tests with teacher publishing privacy gates).
+  - View published AI-generated practice/test questions directly inside test cards.
+  - Dedicated **Attendance** block (plus clickable `View →` on the dashboard Attendance card) with collapsible **Month-by-Month**, **Subject-Wise**, and **Absent/Leave History** dropdowns.
+  - Clean streamlined Navbar & Hero banner.
+- **Teacher Portal — Dedicated Attendance Marker & AI Draft Generator**:
+  - Separate **Attendance Marker** supporting **Class Teacher Mode** (*My Class* + *Other Class Substitute / CT Leave Coverage*) and **Subject Teacher Mode** (period-wise attendance) with live Total/Present/Absent counts.
+  - **Homework & Tests Hub**: Completion Tracker (student-by-student status + Publish Results), Live Post Homework/Test forms synced to student dashboards, and **AI Test/Homework Draft Generator** (generate editable MCQ/Short Answer/Analytical questions from any prompt, copy/download `.txt`, or publish directly to students).
+  - **Teacher Wellness Hub**: Educator-focused sentiment monitor and burnout guidance.
+- **Parent Portal — Academic Progress, Attendance Dropdowns, Wellness Diagnostics & Standard Fees**:
+  - **Central Academic Progress Report**: Homework stats, test performance, teacher remarks, monthly PDF report export, and collapsible **Attendance Details** dropdowns.
+  - **Child Wellness Pulse**: Diagnostic report identifying root-cause triggers, symptoms, AI assessment, and parent recommendations.
+  - **Multi-Child Standard-Based Fee Portal & Receipts**: Grade-adaptive tuition schedules with printable receipts.
+  - Campus SOS / Emergency SOS controls removed from the Parent portal for a calm, focused experience.
+- **Admin Command Center**:
+  - Institution KPIs, active transport fleet monitor, emergency broadcast console, and circular distribution (*School-Wide Mood Trends* removed from Admin menu).
+- **Upgraded 24/7 Universal AI Assistant**:
+  - Role-specific quick prompts (Student, Parent, Teacher, Admin), live typing indicator, auto-scroll, math solver, homework/test help, attendance, bus tracking, fees, wellness, and language help.
 
 ---
 
@@ -52,60 +68,15 @@ Traditional educational ERP systems suffer from several critical shortcomings:
 - **Core**: React 19, TypeScript, Vite 8
 - **Styling**: Tailwind CSS v4, Custom 3D Claymorphism tokens (`.clay-card`, `.glow-purple`)
 - **Animations**: Framer Motion v12
-- **Internationalization**: Custom Reactive Language Context (English, Telugu, Hindi, Tamil, Malayalam)
+- **Internationalization**: Reactive `LanguageContext` (English, Telugu, Hindi, Tamil, Malayalam)
 - **Icons & Data Viz**: Lucide React, Recharts
-- **Linter & Tools**: Oxlint, GitHub Actions CI/CD
 
 ### Backend (REST API Server)
-- **Runtime & Language**: Node.js, TypeScript, Express.js
-- **Database & ORM**: PostgreSQL / SQLite, Prisma ORM (Schema & Migrations)
-- **Authentication**: JWT (JSON Web Tokens) with Role-Based Access Control (RBAC)
-- **Real-Time Communication**: WebSockets (Socket.IO) for instant messaging and notification broadcasts
-- **File Storage**: Multer for avatar and assignment upload handling
-
----
-
-## 👥 Multi-Role Feature Breakdown
-
-### 🎓 1. Student Portal (`Aarav Sharma — Class 8-A, Level 5`)
-- **Dedicated Homework Column Block**: View total assigned, completed, pending, and overdue homework; submit work with file attachments and notes.
-- **Dedicated Tests & Assessments Column Block**: Review upcoming/completed tests across Class Tests, Unit Tests, Home Tests, and Model Exams; test results remain hidden until published by teachers.
-- **Floating Pending Tasks Modal**: Quick popup accessed by clicking the top `HOMEWORK 3 Pending` card.
-- **XP Level Progress Bar**: "Level 5 Little Learner" (450 / 900 XP) and 7-Day Streak counter.
-- **Today's Schedule**: Timetable cards for Math, Science, English, Art & Craft, and History with room details.
-- **Gamified Quests & Quizzes**: Gamified learning modules with wrong attempt tracking and one-click *"🤖 Ask AI Agent to Clear Doubt"*.
-- **Bus Telemetry Tracker**: Real-time bus status (School Bus KA 09 AB 1234 — Bus On The Way, 10 min ETA, 2.5 km distance, 28 km/h speed).
-- **Daily Mood Check-in**: Emoji sentiment logger (Happy 😊, Okay 😐, Sad 😞) with streak tracking.
-
-### 👨‍👩‍👧 2. Parent Portal (`Priya Sharma`)
-- **Multi-Child Switcher**: Switch between linked children (Aarav - 8th Std, Ananya - 5th Std, Rohan - 2nd Std).
-- **Central Academic Progress Report**:
-  - Homework completion analytics & subject-wise status
-  - Test performance history and average test score
-  - Month-wise performance comparison and score trajectory
-  - Subject educator feedback and remarks
-  - Academic notifications and downloadable Monthly PDF Report
-- **Child Wellness Pulse & Diagnostics**:
-  - Detailed diagnostic report explaining *why* the child felt down
-  - Root cause identification (exam pressure, fatigue, social friction)
-  - Parent guidance and counselor suggestions
-- **Standard-Based Fee Portal & Receipts**:
-  - Grade-adjusted tuition fees (8th Standard: $1,050; 5th Standard: $880; 2nd Standard: $630)
-  - Itemized breakdowns (Tuition, Lab & Science, Library, Extracurricular, Transport)
-  - Printable official tax receipts with transaction reference numbers.
-- **Daily Child Timeline**: Reached School (08:15 AM), Math Homework Submitted (10:30 AM), Science Quiz (01:15 PM), Bus Boarded (03:30 PM), Reached Home (04:05 PM).
-
-### 👩‍🏫 3. Educator / Teacher Portal (`Mrs. Sharma — Grade 8-A`)
-- **Class Attendance Logger**: Interactive register for 32 enrolled students (28 Present, 4 Absent) with auto-sync to parent notifications.
-- **Class Analytics Matrix**: Overall score metrics (82% average score, +8% monthly improvement).
-- **Academic Records Management**: Create homework assignments, record assessment marks, and publish results to student/parent portals.
-- **AI Early Warning System**: Automated risk detection flags (Academic, Wellness, Attendance) with direct parent messaging shortcuts.
-
-### 🏫 4. Admin Command Center (`Principal Dr. Eleanor Vance`)
-- **Institution Overview**: Total active students, staff attendance, fee revenue collection metrics.
-- **Route & Fleet Manager**: Campus bus tracking telemetry control.
-- **System Audit Logs & SOS Center**: Real-time campus security alert management.
-- **Broadcast Circulars**: Instant multi-role circular distribution.
+- **Runtime & Language**: Node.js (>=18.18), TypeScript, Express.js
+- **Database & ORM**: PostgreSQL, Prisma 5 ORM
+- **Authentication**: JWT with Role-Based Access Control (RBAC)
+- **Real-Time Communication**: Socket.IO (bus telemetry, chat, alerts)
+- **File Uploads**: Multer
 
 ---
 
@@ -114,46 +85,40 @@ Traditional educational ERP systems suffer from several critical shortcomings:
 ```
 Edusync-AI/
 ├── backend/                       # Node.js + Express + Prisma API Backend
-│   ├── prisma/                    # Database schema & migrations
+│   ├── prisma/                    # Database schema & seed script
 │   ├── src/
 │   │   ├── controllers/           # API request handlers
 │   │   ├── middleware/            # Auth, validation, error handling
 │   │   ├── routes/                # REST API endpoint definitions
-│   │   ├── services/              # Business logic & database operations
-│   │   └── index.ts               # Express server entry point
-│   ├── API_INTEGRATION_GUIDE.md   # Integration documentation
-│   ├── package.json               # Backend dependencies
-│   └── tsconfig.json              # Backend TypeScript config
+│   │   ├── services/              # Business logic & AI engine
+│   │   ├── sockets/               # Socket.IO handlers
+│   │   └── server.ts              # Express server entry point
+│   ├── package.json               # Backend dependencies & scripts
+│   └── tsconfig.json              # Backend TypeScript config (compiles src -> dist)
 ├── src/                           # React 19 + TypeScript Frontend
 │   ├── components/
-│   │   ├── ai/                    # EduSync AI Study Buddy floating assistant
+│   │   ├── ai/                    # Role-aware Floating AI Assistant
 │   │   ├── dashboards/            # Student, Parent, Teacher & Admin views
 │   │   ├── fees/                  # Standard-based Fee Portal & Receipts
-│   │   ├── layout/                # Navbar, RoleSwitcherBar, Sidebar
+│   │   ├── layout/                # Navbar, Sidebar ("Menu")
 │   │   ├── modules/
-│   │   │   ├── academics/         # Parent Academic Progress Report (PDF export)
+│   │   │   ├── academics/         # Parent Academic Progress Report & Dropdown AttendanceReport
 │   │   │   ├── communication/     # Real-time chat & Announcements
-│   │   │   ├── landing/           # Landing page & Auth Modal
+│   │   │   ├── landing/           # Multilingual Landing Page & AuthModal (4 demo buttons)
 │   │   │   ├── learning/          # Homework & Assessments Hub, Quizzes
+│   │   │   ├── notifications/     # Role-specific NotificationsPage with deep navigation
 │   │   │   ├── safety/            # Live Bus GPS & Digital Gate Pass
-│   │   │   └── wellness/          # Parent Child Wellness Diagnostic Report
-│   │   ├── profile/               # Profile Creation, Profile View, Language Selection
-│   │   └── settings/              # Settings Page & Language switcher
-│   ├── context/                   # Global state (AppContext, ChatContext, LanguageContext)
-│   ├── mockData/                  # Mock data for assignments, tests, feedback, diagnostics
-│   ├── services/                  # API Integration Client
-│   ├── translations/              # Multilingual dictionaries (EN, TE, HI, TA, ML)
-│   ├── types/                     # TypeScript Interfaces
-│   ├── App.tsx                    # Main App container & dynamic routing
-│   ├── index.css                  # Claymorphic CSS tokens & styling
-│   └── main.tsx                   # Frontend entry point
-├── public/                        # Static assets & icons
-├── .github/workflows/deploy.yml   # GitHub Actions Pages deployment
-├── index.html                     # HTML Template
-├── package.json                   # Root frontend dependencies & scripts
-├── README.md                      # Comprehensive project documentation
-├── tailwind.config.js             # Tailwind CSS configuration
-└── vite.config.ts                 # Vite build configuration
+│   │   │   ├── teacher/           # AttendanceMarker (CT/Subject/Substitute) & TeacherHomeworkAndTests (AI Draft Generator)
+│   │   │   └── wellness/          # WellnessDashboard & ParentChildWellnessReport
+│   │   ├── profile/               # ProfileCreationPage (2 choice blocks), ProfileViewPage, LanguageSelectionScreen
+│   │   └── settings/              # SettingsPage & Language Switcher
+│   ├── context/                   # AppContext, ChatContext, LanguageContext
+│   ├── mockData/                  # Standalone fallback data (incl. role-based notifications)
+│   ├── services/                  # API Client & intelligent fallback handlers
+│   ├── translations/              # Full dictionaries (EN, TE, HI, TA, ML)
+│   └── types/                     # TypeScript interfaces
+├── package.json                   # Frontend dependencies & scripts
+└── README.md                      # Project documentation
 ```
 
 ---
@@ -161,68 +126,40 @@ Edusync-AI/
 ## 🚀 Getting Started Locally
 
 ### Prerequisites
-- **Node.js**: v18.0.0 or higher
+- **Node.js**: v18.18.0 or higher
 - **npm**: v9.0.0 or higher
-
----
 
 ### 1. Frontend Installation & Running
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/kaielashbec055/Edusync-AI.git
 cd Edusync-AI
-
-# 2. Install dependencies
 npm install
-
-# 3. Start local development server
 npm run dev
 ```
-Open your browser at `http://localhost:5173`.
+Open `http://localhost:5173`.
 
----
-
-### 2. Backend Installation & Running
+### 2. Backend Build & Running
 
 ```bash
-# 1. Navigate to backend directory
 cd backend
-
-# 2. Install backend dependencies
 npm install
-
-# 3. Initialize Prisma Database
-npx prisma db push
-
-# 4. Start backend development server
+npm run build   # Compiles TypeScript (src/ -> dist/server.js)
+npm start       # Starts production server on http://localhost:5000
+```
+Or for hot-reload development:
+```bash
 npm run dev
 ```
-Backend API will run on `http://localhost:5000`.
+
+> **Note (Fixed `dist/server.js` Build Issue):** `backend/tsconfig.json` previously included `prisma/seed.ts` outside `rootDir: "src"`, preventing `tsc` from emitting `dist/server.js`. This has been fixed so `npm run build` compiles cleanly and `npm start` launches `dist/server.js` without errors.
 
 ---
 
-## 📡 API Endpoints Overview
+## 🌐 Repository & Deployment
 
-| Category | Endpoint | Method | Description |
-| :--- | :--- | :--- | :--- |
-| **Auth** | `/api/auth/login` | `POST` | User login (Student, Parent, Teacher, Admin) |
-| **Auth** | `/api/auth/me` | `GET` | Fetch authenticated user profile |
-| **Students** | `/api/students/subjects` | `GET` | Get student subjects & grade performance |
-| **Students** | `/api/students/assignments` | `GET` | Fetch pending assignments |
-| **Parents** | `/api/parents/children` | `GET` | Fetch parent's registered children details |
-| **Bus Safety**| `/api/bus/tracking` | `GET` | Get live bus GPS coordinates & telemetry |
-| **Wellness** | `/api/wellness/mood` | `POST` | Submit daily student mood check-in |
-| **AI Assist** | `/api/ai/query` | `POST` | Query EduSync AI Study Buddy |
-
----
-
-## 🌐 Live Web Deployment
-
-The frontend is configured for automatic **GitHub Actions CI/CD** deployment to **GitHub Pages**.
-
-- **Repository**: `https://github.com/kaielashbec055/Edusync-AI`
-- **Workflow Configuration**: `.github/workflows/deploy.yml`
+- **Repository**: [https://github.com/kaielashbec055/Edusync-AI](https://github.com/kaielashbec055/Edusync-AI)
+- **Workflow**: `.github/workflows/deploy.yml`
 
 ---
 

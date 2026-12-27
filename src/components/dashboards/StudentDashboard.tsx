@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { MOCK_STUDENT_SUBJECTS } from '../../mockData/mockData';
 import { SubjectGrade, AssessmentCategory, Assignment, TestAssessment } from '../../types';
 import { getStudentSubjectsApi } from '../../services/api';
@@ -33,6 +34,7 @@ import {
 
 export const StudentDashboard: React.FC = () => {
   const { user, setActiveTab, addMoodEntry, homeworkList, submitHomework, testList } = useApp();
+  const { t } = useLanguage();
   const [selectedMood, setSelectedMood] = useState<number | null>(4); // Happy by default
   const [subjects, setSubjects] = useState<SubjectGrade[]>(MOCK_STUDENT_SUBJECTS);
   const [showPendingHwModal, setShowPendingHwModal] = useState(false);
@@ -144,17 +146,8 @@ export const StudentDashboard: React.FC = () => {
         <div className="absolute -top-10 -right-10 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="space-y-3 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3.5 py-1 rounded-full bg-white/20 text-white backdrop-blur-md text-xs font-black flex items-center gap-1.5 border border-white/20">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300 animate-spin-slow" /> Class 5-A • Aarav Sharma
-              </span>
-              <span className="px-3.5 py-1 rounded-full bg-amber-400/20 text-amber-200 backdrop-blur-md text-xs font-black border border-amber-300/30 flex items-center gap-1">
-                <Flame className="w-3.5 h-3.5 text-amber-400 animate-bounce" /> 7 Day Streak!
-              </span>
-            </div>
-
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight">
-              Good Morning, Aarav! 👋
+              {t('dash.goodMorning', 'Good Morning')}, {user.name.split(' ')[0] || 'Aarav'}! 👋
             </h1>
 
             {/* XP Level Progress Bar */}
@@ -221,14 +214,23 @@ export const StudentDashboard: React.FC = () => {
           </span>
         </div>
 
-        <div className="p-5 rounded-3xl clay-card flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl font-extrabold">
-            ✅
+        <div 
+          onClick={() => setActiveTab('attendance')}
+          className="p-5 rounded-3xl clay-card flex items-center justify-between cursor-pointer hover:border-emerald-300 hover:shadow-md transition-all group"
+          title="Click to view detailed attendance report"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center text-xl font-extrabold group-hover:scale-105 transition-transform">
+              ✅
+            </div>
+            <div>
+              <span className="text-xs font-extrabold text-emerald-700 uppercase tracking-wider block">{t('dash.attendance', 'Attendance')}</span>
+              <span className="text-xl font-black text-[#1E1B4B]">95% {t('dash.present', 'Present')}</span>
+            </div>
           </div>
-          <div>
-            <span className="text-xs font-extrabold text-emerald-700 uppercase tracking-wider block">Attendance</span>
-            <span className="text-xl font-black text-[#1E1B4B]">95% Present</span>
-          </div>
+          <span className="text-[10px] font-black text-emerald-700 bg-emerald-100 group-hover:bg-emerald-600 group-hover:text-white px-2.5 py-1 rounded-xl transition-colors">
+            {t('dash.view', 'View')} →
+          </span>
         </div>
 
         <div className="p-5 rounded-3xl clay-card flex items-center gap-4">
@@ -486,6 +488,20 @@ export const StudentDashboard: React.FC = () => {
                         <p className="text-xs text-purple-900 font-medium mt-0.5 line-clamp-1">
                           <strong className="text-purple-950 font-bold">Syllabus:</strong> {t.syllabus}
                         </p>
+                        {t.questions && t.questions.length > 0 && (
+                          <details className="mt-2 bg-purple-50/70 border border-purple-100 rounded-xl p-2 text-[11px]">
+                            <summary className="font-black text-[#7C3AED] cursor-pointer">
+                              View {t.questions.length} Practice / Test Questions
+                            </summary>
+                            <ul className="mt-1.5 space-y-1.5 text-slate-700 font-medium list-none pl-0">
+                              {t.questions.map((q, qIdx) => (
+                                <li key={qIdx} className="whitespace-pre-line border-t border-purple-100 pt-1">
+                                  {q}
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
                       </div>
 
                       <div className="flex items-center justify-between pt-1 border-t border-purple-50 text-xs">

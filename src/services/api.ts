@@ -361,35 +361,89 @@ export async function sendAiChatApi(prompt: string, userRole: UserRole): Promise
       };
     }
 
-    // 4. Bus Tracking & Telemetry
+    // 4. Homework, Tests & AI Drafts
+    if (query.includes('homework') || query.includes('assignment') || query.includes('test') || query.includes('draft') || query.includes('quiz') || query.includes('syllabus')) {
+      if (userRole === 'teacher') {
+        return {
+          text: `📝 **Teacher Homework & AI Test Draft Guide**:\n\n• Go to **Homework & Tests** in the Menu to track student submissions (` + '`Completed / Pending / Overdue`' + `).\n• Use the **AI Draft Generator** tab to enter any topic prompt and instantly build editable MCQ, Short Answer, and Analytical questions.\n• Click **Publish to Students** to push homework or test drafts directly to Student Dashboards.`,
+          suggestedActions: ['Generate Math draft prompt', 'Check class attendance', 'View parent messages']
+        };
+      }
+      if (userRole === 'parent') {
+        return {
+          text: `📊 **Child Homework & Test Summary**:\n\n• Open **Academic Progress Report** from the Menu for subject-wise homework completion, test scores, teacher remarks, and downloadable monthly PDF reports.\n• Unpublished test scores remain hidden until verified by the subject teacher.`,
+          suggestedActions: ['Check child attendance', 'View fee portal', 'Child wellness summary']
+        };
+      }
+      return {
+        text: `📚 **Homework & Tests Hub Summary**:\n\n• You can track all **Pending**, **Submitted**, and **Overdue** homework right on the Student Dashboard columns or inside **Homework & Tests**.\n• Tests are organized by category: *Class Test, Unit Test, Weekly Test, Monthly Test, Home Test, Model Exam, and Internal Assessment*.\n• Click any **Pending Homework** card to open the floating quick-submit window!`,
+        suggestedActions: ['Explain Photosynthesis', 'Help with Math equations', 'Show my attendance']
+      };
+    }
+
+    // 5. Wellness & Diagnostics
+    if (query.includes('mood') || query.includes('stress') || query.includes('wellness') || query.includes('sad') || query.includes('down') || query.includes('anxious')) {
+      if (userRole === 'teacher') {
+        return {
+          text: `💜 **Teacher Wellness Support**:\n\nTeaching carries heavy cognitive load. Visit **Teacher Wellness Hub** in the Menu to log your confidential check-in, practice 4-7-8 guided breathing, or connect privately with faculty wellness counselor Ms. Harper.`,
+          suggestedActions: ['Check class attendance', 'Generate a quick test draft']
+        };
+      }
+      if (userRole === 'parent') {
+        return {
+          text: `💜 **Child Wellness Diagnostic Summary**:\n\nOpen **Child Wellness Pulse** in the Menu to view root-cause emotional diagnostics (exam pressure, sleep, peer friction), AI assessment notes, and recommended parent actions.`,
+          suggestedActions: ['Academic progress report', 'Contact class teacher']
+        };
+      }
+      return {
+        text: `💜 **Mental Wellness Check-In**:\n\nIt's totally okay to feel overwhelmed before tests! Try a **4-7-8 breathing cycle** in the **Mental Wellness** section (inhale 4s, hold 7s, exhale 8s) or message Counselor Ms. Harper confidentially.`,
+        suggestedActions: ['Show homework tasks', 'Explain study tips']
+      };
+    }
+
+    // 6. Bus Tracking & Telemetry
     if (query.includes('bus') || query.includes('eta') || query.includes('location') || query.includes('route') || query.includes('driver')) {
       return {
         text: `🚌 **Live Bus Telemetry Status (School Bus KA 09 AB 1234)**:\n\n• **Status**: BUS ON THE WAY\n• **Current Location**: Maple Street Circle (Vance Stop)\n• **Distance**: 2.5 km from school\n• **ETA**: 10 minutes\n• **Speed**: 28 km/h (Safe Corridor)\n• **Driver**: Robert Jenkins (Call: +1-555-382-9910)`,
-        suggestedActions: ['Open Live Bus Map', 'Call Driver Hotline', 'Check Gate Pass']
+        suggestedActions: ['Check attendance', 'View today schedule']
       };
     }
 
-    // 5. Attendance & Student Records
-    if (query.includes('attendance') || query.includes('present') || query.includes('absent') || query.includes('leave')) {
+    // 7. Attendance & Substitute CT Leave
+    if (query.includes('attendance') || query.includes('present') || query.includes('absent') || query.includes('leave') || query.includes('substitute')) {
+      if (userRole === 'teacher') {
+        return {
+          text: `✅ **Teacher Attendance Marker Guide**:\n\n• Open **Attendance Marker** in the Menu.\n• Switch between **Class Teacher Mode** (mark your own class or choose **Other Class — CT Leave Coverage** when another CT is absent) and **Subject Teacher Mode** (period-wise marking).\n• Live Total, Present, Absent, and % counts update instantly.`,
+          suggestedActions: ['Open Homework & Tests', 'Track student submissions']
+        };
+      }
       return {
-        text: `✅ **Attendance Telemetry Report (Class 5-A / Grade 10)**:\n\n• **Student**: Aarav Sharma (Class 5-A)\n• **Today's Status**: PRESENT (Gate Pass QR scanned at 08:15 AM)\n• **Cumulative Attendance**: 95% Present (60 of 62 School Days)\n• **Class Breakdown**: 32 Students Enrolled (28 Present, 4 Absent today).`,
-        suggestedActions: ['Request Digital Gate Pass', 'View Attendance Log', 'Contact Parent']
+        text: `✅ **Attendance Telemetry Report**:\n\n• **Student**: Aarav Sharma (8th Standard - Section A)\n• **Today's Status**: PRESENT (Gate Pass QR scanned at 08:15 AM)\n• **Overall Attendance**: **95% Present** (114 of 120 working days)\n• Open **Attendance** in the Menu (or under **Academic Progress Report** for parents) to expand month-by-month, subject-wise, and leave dropdowns.`,
+        suggestedActions: ['View homework summary', 'Track bus location']
       };
     }
 
-    // 6. Schedule & Timetable
+    // 8. Schedule & Timetable
     if (query.includes('schedule') || query.includes('timetable') || query.includes('class') || query.includes('today')) {
       return {
-        text: `📅 **Today's Class Schedule (28 May)**:\n\n1. 📐 **Math**: 09:00 AM - 10:00 AM (Room 201)\n2. 🧪 **Science**: 10:15 AM - 11:15 AM (Room 305)\n3. 📚 **English**: 11:30 AM - 12:30 PM (Room 102)\n4. 🎨 **Art & Craft**: 01:30 PM - 02:30 PM (Room 204)\n5. 🏛️ **History**: 03:00 PM - 04:00 PM (Room 101)`,
-        suggestedActions: ['View Homework Tasks', 'Ask AI Study Buddy', 'Check Assignments']
+        text: `📅 **Today's Class Schedule**:\n\n1. 📐 **Math**: 09:00 AM - 10:00 AM (Room 201)\n2. 🧪 **Science**: 10:15 AM - 11:15 AM (Room 305)\n3. 📚 **English**: 11:30 AM - 12:30 PM (Room 102)\n4. 🎨 **Art & Craft**: 01:30 PM - 02:30 PM (Room 204)\n5. 🏛️ **History**: 03:00 PM - 04:00 PM (Room 101)`,
+        suggestedActions: ['View homework tasks', 'Check attendance']
       };
     }
 
-    // 7. Fee & Payments
-    if (query.includes('fee') || query.includes('pay') || query.includes('tuition') || query.includes('cost')) {
+    // 9. Multi-Child Standard Fee & Payments
+    if (query.includes('fee') || query.includes('pay') || query.includes('tuition') || query.includes('cost') || query.includes('receipt')) {
       return {
-        text: `💳 **School Fee Portal Summary**:\n\n• **Term II Tuition & Transport**: $450.00 USD\n• **Due Date**: August 10, 2026\n• **Status**: Pending Payment\n• **Payer**: Priya Sharma (Parent)`,
-        suggestedActions: ['Pay Term Fee ($450)', 'Download Receipt', 'Contact Accounts']
+        text: `💳 **Standard-Based Fee Portal Summary**:\n\n• **8th Standard (Aarav Sharma)**: $1,050 Term II Tuition & Lab Fees (Pending)\n• **5th Standard (Maya Sharma)**: $880 Term II Schedule (Paid ✓)\n• **2nd Standard**: $630 Term II Schedule\n\nOpen **Fee Portal & Receipts** in the Menu to switch children and download printable receipts.`,
+        suggestedActions: ['Check academic progress', 'Track bus location']
+      };
+    }
+
+    // 10. Language Change Help
+    if (query.includes('language') || query.includes('hindi') || query.includes('telugu') || query.includes('tamil') || query.includes('malayalam') || query.includes('translate')) {
+      return {
+        text: `🌐 **Multi-Language Support**:\n\nYou can switch the entire EduSync AI site between **English, Telugu (తెలుగు), Hindi (हिन्दी), Tamil (தமிழ்), and Malayalam (മലയാളം)** from **Settings → Language & Region** or using the language selector on the Landing Page.`,
+        suggestedActions: ['Homework summary', 'Show attendance']
       };
     }
 

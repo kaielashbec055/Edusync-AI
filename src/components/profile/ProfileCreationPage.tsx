@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
-import { UserRole } from '../../types';
 import {
   User,
   GraduationCap,
@@ -9,20 +8,24 @@ import {
   School,
   Sparkles,
   ArrowRight,
-  Phone,
-  Mail,
-  MapPin,
-  Calendar,
-  CheckCircle2,
   Users,
   BookOpen,
-  Award,
-  Hash,
-  Briefcase
+  Briefcase,
+  LogIn,
+  UserPlus
 } from 'lucide-react';
 
 export const ProfileCreationPage: React.FC = () => {
   const { role, user, completeProfileSetup, skipToDashboard } = useApp();
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const formRef = useRef<HTMLFormElement | null>(null);
+
+  const handleOpenCreateForm = () => {
+    setShowCreateForm(true);
+    setTimeout(() => {
+      formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  };
 
   // Student specific states
   const [studentName, setStudentName] = useState(user.name || 'Aarav Sharma');
@@ -207,24 +210,81 @@ export const ProfileCreationPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Existing User Skip Banner */}
-        <div className="bg-purple-100/90 border-b border-purple-200 px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2 text-purple-900 font-bold">
-            <Sparkles className="w-4 h-4 text-[#7C3AED]" />
-            <span>Already an existing user or already created your profile?</span>
+        {/* Two Choice Blocks: Already Registered vs Are You a New User */}
+        <div className="p-6 sm:p-8 pb-4 bg-purple-50/40 border-b border-purple-100">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Block 1: Already Registered -> Enter Dashboard */}
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={skipToDashboard}
+              className="text-left p-5 rounded-2xl bg-white border-2 border-emerald-200 hover:border-emerald-400 shadow-sm hover:shadow-md transition-all space-y-3 cursor-pointer group"
+            >
+              <div className="flex items-center justify-between">
+                <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <LogIn className="w-5 h-5" />
+                </div>
+                <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  Existing User
+                </span>
+              </div>
+              <div>
+                <h2 className="text-base font-black text-[#1E1B4B]">Already Registered</h2>
+                <p className="text-xs text-slate-600 font-medium mt-0.5">
+                  Skip profile setup and enter your {role} dashboard directly.
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-black text-emerald-700 group-hover:translate-x-1 transition-transform">
+                <span>Enter Dashboard</span>
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </motion.button>
+
+            {/* Block 2: Are You a New User -> Create New Profile */}
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={handleOpenCreateForm}
+              className={`text-left p-5 rounded-2xl bg-white border-2 shadow-sm hover:shadow-md transition-all space-y-3 cursor-pointer group ${
+                showCreateForm ? 'border-[#7C3AED] ring-2 ring-purple-200' : 'border-purple-200 hover:border-[#7C3AED]'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <div className="w-11 h-11 rounded-2xl bg-purple-100 text-[#7C3AED] flex items-center justify-center">
+                  <UserPlus className="w-5 h-5" />
+                </div>
+                <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-purple-50 text-[#7C3AED] border border-purple-200">
+                  New User
+                </span>
+              </div>
+              <div>
+                <h2 className="text-base font-black text-[#1E1B4B]">Are You a New User?</h2>
+                <p className="text-xs text-slate-600 font-medium mt-0.5">
+                  Set up your official {role} profile details before getting started.
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-1.5 text-xs font-black text-[#7C3AED] group-hover:translate-x-1 transition-transform">
+                <span>Create New Profile</span>
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </motion.button>
           </div>
-          <button
-            type="button"
-            onClick={skipToDashboard}
-            className="px-4 py-1.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-extrabold cursor-pointer transition-colors shadow-xs flex items-center gap-1.5"
-          >
-            <span>Click here to enter {role} dashboard</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
         </div>
 
-        {/* Profile Creation Form */}
-        <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
+        {/* Profile Creation Form (shown when Create New Profile block is selected) */}
+        <AnimatePresence>
+          {showCreateForm && (
+            <motion.form
+              ref={formRef}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.25 }}
+              onSubmit={handleSubmit}
+              className="p-6 sm:p-8 space-y-6 overflow-hidden"
+            >
           {/* STUDENT FORM */}
           {role === 'student' && (
             <div className="space-y-5">
@@ -736,7 +796,9 @@ export const ProfileCreationPage: React.FC = () => {
               <ArrowRight className="w-4 h-4" />
             </motion.button>
           </div>
-        </form>
+            </motion.form>
+          )}
+        </AnimatePresence>
       </motion.div>
     </div>
   );

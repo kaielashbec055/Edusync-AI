@@ -69,10 +69,10 @@ export const TeacherDashboard: React.FC = () => {
         <motion.button
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => setShowCreateAssignmentModal(true)}
+          onClick={() => setActiveTab('homework_tests')}
           className="px-4.5 py-3 rounded-2xl bg-white hover:bg-purple-50 text-[#7C3AED] font-extrabold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
         >
-          <Plus className="w-4 h-4 text-[#7C3AED]" /> Create Homework Task
+          <Plus className="w-4 h-4 text-[#7C3AED]" /> Post Homework / AI Test Draft
         </motion.button>
       </div>
 

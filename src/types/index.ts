@@ -80,6 +80,8 @@ export interface TestAssessment {
   isPublished: boolean; // Must only be displayed after teacher publishes them
   obtainedMarks?: number;
   feedback?: string;
+  questions?: string[];
+  classStandard?: string;
 }
 
 export interface TeacherFeedbackItem {
@@ -218,6 +220,9 @@ export interface NotificationItem {
   read: boolean;
   type: 'alert' | 'academic' | 'transport' | 'wellness' | 'message';
   actionUrl?: string;
+  targetTab?: string;
+  sourceLabel?: string;
+  roles?: UserRole[];
 }
 
 export interface ChatMessage {

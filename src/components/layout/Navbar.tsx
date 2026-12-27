@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { UserRole } from '../../types';
 import { clearTokens } from '../../services/api';
 import {
@@ -20,11 +21,13 @@ import {
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
-  const { user, role, setRole, notifications, markNotificationRead, setIsSosModalOpen, setIsAuthModalOpen, setIsLandingPage } = useApp();
+  const { user, role, setRole, setActiveTab, notifications, markNotificationRead, setIsSosModalOpen, setIsLandingPage } = useApp();
+  const { t } = useLanguage();
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
 
-  const unreadCount = notifications.filter(n => !n.read).length;
+  const roleNotifications = notifications.filter(n => !n.roles || n.roles.includes(role));
+  const unreadCount = roleNotifications.filter(n => !n.read).length;
 
   const roles: { key: UserRole; label: string; icon: React.ReactNode }[] = [
     { key: 'student', label: 'Student (Alex)', icon: <GraduationCap className="w-3.5 h-3.5" /> },
@@ -56,12 +59,9 @@ export const Navbar: React.FC = () => {
                 <span className="font-black text-xl tracking-tight text-[#1E1B4B]">
                   EduSync<span className="text-[#7C3AED]"> AI</span>
                 </span>
-                <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-purple-100 text-[#7C3AED] border border-purple-200">
-                  Level 5 Learner
-                </span>
               </div>
               <p className="text-[11px] text-purple-700 font-medium hidden sm:block">
-                Every Child. Every Moment. Connected.
+                {t('nav.tagline', 'Every Child. Every Moment. Connected.')}
               </p>
             </div>
           </button>
@@ -73,7 +73,7 @@ export const Navbar: React.FC = () => {
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400" />
             <input
               type="text"
-              placeholder="Search subjects, bus location, timetable, assignments..."
+              placeholder={t('nav.searchPlaceholder', 'Search subjects, bus location, timetable, assignments...')}
               className="w-full pl-10 pr-4 py-2 bg-purple-50/60 border border-purple-100 rounded-2xl text-sm text-[#1E1B4B] placeholder-purple-400 focus:outline-none focus:bg-white focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 transition-all"
             />
           </div>
@@ -81,16 +81,18 @@ export const Navbar: React.FC = () => {
 
         {/* Action Buttons & Profile */}
         <div className="flex items-center gap-3">
-          {/* Emergency SOS Button */}
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsSosModalOpen(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-[#EF4444] border border-rose-200 text-xs font-extrabold transition-all shadow-sm group cursor-pointer"
-          >
-            <AlertTriangle className="w-4 h-4 text-[#EF4444] group-hover:rotate-12 transition-transform" />
-            <span className="hidden sm:inline">EMERGENCY SOS</span>
-          </motion.button>
+          {/* Emergency SOS Button (Hidden for Parent Dashboard as requested) */}
+          {role !== 'parent' && (
+            <motion.button
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setIsSosModalOpen(true)}
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-[#EF4444] border border-rose-200 text-xs font-extrabold transition-all shadow-sm group cursor-pointer"
+            >
+              <AlertTriangle className="w-4 h-4 text-[#EF4444] group-hover:rotate-12 transition-transform" />
+              <span className="hidden sm:inline">{t('nav.sos', 'EMERGENCY SOS')}</span>
+            </motion.button>
+          )}
 
           {/* Notifications Dropdown */}
           <div className="relative">
@@ -130,10 +132,14 @@ export const Navbar: React.FC = () => {
                   </div>
 
                   <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
-                    {notifications.map((n) => (
+                    {roleNotifications.map((n) => (
                       <div
                         key={n.id}
-                        onClick={() => markNotificationRead(n.id)}
+                        onClick={() => {
+                          markNotificationRead(n.id);
+                          if (n.targetTab) setActiveTab(n.targetTab);
+                          setShowNotifications(false);
+                        }}
                         className={`p-3.5 hover:bg-slate-50/80 cursor-pointer transition-colors ${
                           !n.read ? 'bg-blue-50/40' : ''
                         }`}
@@ -149,16 +155,31 @@ export const Navbar: React.FC = () => {
                              n.type === 'academic' ? <BookOpen className="w-3.5 h-3.5" /> : <Shield className="w-3.5 h-3.5" />}
                           </div>
                           <div className="flex-1">
-                            <div className="flex items-center justify-between">
+                            <div className="flex items-center justify-between gap-2">
                               <h5 className="text-xs font-bold text-[#1E293B]">{n.title}</h5>
-                              <span className="text-[10px] font-medium text-slate-400">{n.timestamp}</span>
+                              <span className="text-[10px] font-medium text-slate-400 whitespace-nowrap">{n.timestamp}</span>
                             </div>
                             <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{n.message}</p>
+                            {n.sourceLabel && (
+                              <span className="inline-flex items-center gap-1 mt-1.5 text-[10px] font-extrabold text-[#7C3AED]">
+                                From: {n.sourceLabel} →
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>
                     ))}
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveTab('notifications');
+                      setShowNotifications(false);
+                    }}
+                    className="w-full py-2.5 bg-purple-50 hover:bg-purple-100 text-[#7C3AED] text-xs font-extrabold border-t border-slate-100 transition-colors cursor-pointer"
+                  >
+                    View All Notifications →
+                  </button>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -199,9 +220,6 @@ export const Navbar: React.FC = () => {
                   <div className="px-3 py-2 bg-purple-50/70 border border-purple-100 rounded-2xl">
                     <p className="text-xs font-black text-[#1E1B4B]">{user.name}</p>
                     <p className="text-[11px] text-purple-700 font-medium">{user.email}</p>
-                    <span className="text-[10px] text-[#7C3AED] font-extrabold mt-1.5 bg-white border border-purple-200 px-2.5 py-0.5 rounded-full inline-block">
-                      {user.title || user.gradeOrSubject}
-                    </span>
                   </div>
 
                   {/* Switch User Portal Section */}
@@ -256,7 +274,7 @@ export const Navbar: React.FC = () => {
                       className="w-full text-left px-3 py-2 text-xs font-extrabold text-rose-600 hover:bg-rose-50 rounded-2xl flex items-center gap-2 transition-colors cursor-pointer"
                     >
                       <LogIn className="w-4 h-4 text-rose-500" />
-                      <span>Sign Out Account</span>
+                      <span>{t('nav.signOut', 'Sign Out Account')}</span>
                     </button>
                   </div>
                 </motion.div>

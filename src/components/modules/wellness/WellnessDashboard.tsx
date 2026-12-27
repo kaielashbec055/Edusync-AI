@@ -18,8 +18,9 @@ import {
 
 export const WellnessDashboard: React.FC = () => {
   const { moodEntries, addMoodEntry, role, setActiveTab } = useApp();
+  const isTeacher = role === 'teacher';
   const [selectedScore, setSelectedScore] = useState<1 | 2 | 3 | 4 | 5>(4);
-  const [selectedTag, setSelectedTag] = useState('Exams');
+  const [selectedTag, setSelectedTag] = useState(isTeacher ? 'Workload' : 'Exams');
   const [note, setNote] = useState('');
   const [savedSuccess, setSavedSuccess] = useState(false);
 
@@ -43,11 +44,15 @@ export const WellnessDashboard: React.FC = () => {
       <div className="p-6 rounded-3xl bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 border border-purple-200 shadow-md text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <span className="px-3 py-1 rounded-full bg-white/20 text-white backdrop-blur-md text-xs font-extrabold flex items-center gap-1.5 w-fit mb-2">
-            <HeartPulse className="w-3.5 h-3.5 text-white animate-pulse" /> Confidential Mental Wellness Hub
+            <HeartPulse className="w-3.5 h-3.5 text-white animate-pulse" /> {isTeacher ? 'Confidential Teacher Wellness Hub' : 'Confidential Mental Wellness Hub'}
           </span>
-          <h1 className="text-2xl font-extrabold">Student Mental Health & Sentiment Monitor</h1>
+          <h1 className="text-2xl font-extrabold">
+            {isTeacher ? 'Teacher Mental Health & Sentiment Monitor' : 'Student Mental Health & Sentiment Monitor'}
+          </h1>
           <p className="text-purple-100 text-xs mt-1 font-medium">
-            Anonymous daily mood check-ins, early stress detection, and guided mindfulness tools.
+            {isTeacher
+              ? 'Anonymous daily educator check-ins, teaching workload stress detection, and guided mindfulness tools.'
+              : 'Anonymous daily mood check-ins, early stress detection, and guided mindfulness tools.'}
           </p>
         </div>
 
@@ -101,7 +106,10 @@ export const WellnessDashboard: React.FC = () => {
               <div>
                 <label className="block text-xs font-extrabold text-[#1E293B] mb-2">Primary Influence Tag</label>
                 <div className="flex flex-wrap gap-2">
-                  {['Exams & Tests', 'Homework', 'Friends', 'Sleep', 'Sports', 'Family'].map((tag) => (
+                  {(isTeacher
+                    ? ['Workload', 'Classroom Management', 'Evaluation', 'Sleep', 'Work-Life Balance', 'Family']
+                    : ['Exams & Tests', 'Homework', 'Friends', 'Sleep', 'Sports', 'Family']
+                  ).map((tag) => (
                     <button
                       type="button"
                       key={tag}
@@ -122,7 +130,9 @@ export const WellnessDashboard: React.FC = () => {
                 <textarea
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="Express your thoughts freely... Only you and Counselor Ms. Harper can view if flagged."
+                  placeholder={isTeacher
+                    ? 'Express your teaching thoughts freely... Strictly confidential for educators.'
+                    : 'Express your thoughts freely... Only you and Counselor Ms. Harper can view if flagged.'}
                   rows={2}
                   className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs text-[#1E293B] placeholder-slate-400 focus:outline-none focus:border-[#8B5CF6] font-medium"
                 />
@@ -180,7 +190,9 @@ export const WellnessDashboard: React.FC = () => {
               <span>Campus Counselor Desk</span>
             </h3>
             <p className="text-xs text-slate-500 font-medium leading-relaxed">
-              Counselor Ms. Harper is available for confidential 1-on-1 chats and exam stress guidance.
+              {isTeacher
+                ? 'Faculty wellness counselor Ms. Harper is available for confidential 1-on-1 educator support and burnout guidance.'
+                : 'Counselor Ms. Harper is available for confidential 1-on-1 chats and exam stress guidance.'}
             </p>
             <button
               onClick={() => setActiveTab('communication')}

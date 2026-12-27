@@ -103,11 +103,15 @@ export const ParentDashboard: React.FC = () => {
 
       {/* Selected Child Today's Overview Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-3xl clay-card">
+        <div
+          onClick={() => setActiveTab('academic_report')}
+          className="p-5 rounded-3xl clay-card cursor-pointer hover:border-emerald-300 transition-all group"
+          title="Click to open Attendance Details in Academic Progress Report"
+        >
           <div className="flex items-center justify-between">
             <span className="text-xs font-extrabold text-purple-700">Attendance</span>
-            <div className="p-2 rounded-2xl bg-emerald-100 text-emerald-700 font-bold text-xs">
-              95%
+            <div className="p-1.5 px-2.5 rounded-xl bg-emerald-100 text-emerald-700 font-black text-[10px] group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+              95% • View →
             </div>
           </div>
           <p className="text-2xl font-black text-[#1E1B4B] mt-2">Present Today</p>

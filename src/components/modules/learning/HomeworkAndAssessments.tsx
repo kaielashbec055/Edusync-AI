@@ -431,6 +431,20 @@ export const HomeworkAndAssessments: React.FC<Props> = ({ initialTab = 'homework
                       <div className="text-xs text-slate-700 bg-purple-50/40 p-3 rounded-2xl border border-purple-100">
                         <span className="font-black text-[#1E1B4B] block mb-0.5">Syllabus & Topics Covered:</span>
                         <p>{test.syllabus}</p>
+                        {test.questions && test.questions.length > 0 && (
+                          <details className="mt-2.5 bg-white border border-purple-200 rounded-xl p-2.5">
+                            <summary className="font-black text-[#7C3AED] cursor-pointer">
+                              View {test.questions.length} Preparation / Test Questions
+                            </summary>
+                            <ul className="mt-2 space-y-2 text-slate-700 font-medium list-none pl-0">
+                              {test.questions.map((q, qIdx) => (
+                                <li key={qIdx} className="whitespace-pre-line border-t border-purple-100 pt-1.5">
+                                  {q}
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
                       </div>
 
                       {/* PUBLISHED RESULTS SECTION */}

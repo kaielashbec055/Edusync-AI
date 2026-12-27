@@ -49,7 +49,7 @@ interface AppContextType {
   setChildrenList: React.Dispatch<React.SetStateAction<ChildInfo[]>>;
   notifications: NotificationItem[];
   markNotificationRead: (id: string) => void;
-  addNotification: (notif: { title: string; message: string; type?: 'alert' | 'academic' | 'transport' | 'wellness' }) => void;
+  addNotification: (notif: { title: string; message: string; type?: 'alert' | 'academic' | 'transport' | 'wellness' | 'message'; targetTab?: string; sourceLabel?: string; roles?: UserRole[] }) => void;
   gatePasses: DigitalGatePass[];
   addGatePass: (pass: Omit<DigitalGatePass, 'id' | 'status' | 'qrCodeUrl'>) => void;
   moodEntries: MoodEntry[];
@@ -76,9 +76,13 @@ interface AppContextType {
   completeProfileSetup: (profileData: Partial<UserProfile>) => void;
   homeworkList: Assignment[];
   submitHomework: (id: string, notes?: string) => void;
+  addHomework: (hw: Omit<Assignment, 'id' | 'status'>) => void;
   testList: TestAssessment[];
+  addTest: (test: Omit<TestAssessment, 'id'>) => void;
+  publishTestResult: (testId: string, obtainedMarks?: number, feedback?: string) => void;
   teacherFeedbackList: TeacherFeedbackItem[];
   wellnessDiagnostics: WellnessDiagnosticEntry[];
+  enterDemoDashboard: (demoRole: UserRole) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -333,7 +337,85 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     addNotification({
       title: 'Homework Submitted',
       message: 'Assignment submitted successfully and synchronized with Parent & Teacher portals.',
-      type: 'academic'
+      type: 'academic',
+      targetTab: 'homework_tests',
+      sourceLabel: 'Homework & Tests',
+      roles: ['student', 'teacher', 'parent']
+    });
+  };
+
+  const addHomework = (hw: Omit<Assignment, 'id' | 'status'>) => {
+    const newHw: Assignment = {
+      ...hw,
+      id: `asg_${Date.now()}`,
+      status: 'pending'
+    };
+    setHomeworkList(prev => [newHw, ...prev]);
+    addNotification({
+      title: `New Homework Posted: ${newHw.title}`,
+      message: `${newHw.subject} assignment due ${newHw.dueDate} posted by ${newHw.teacherName || 'Teacher'}.`,
+      type: 'academic',
+      targetTab: 'homework_tests',
+      sourceLabel: 'Homework & Tests',
+      roles: ['student', 'parent', 'teacher']
+    });
+  };
+
+  const addTest = (test: Omit<TestAssessment, 'id'>) => {
+    const newTest: TestAssessment = {
+      ...test,
+      id: `tst_${Date.now()}`
+    };
+    setTestList(prev => [newTest, ...prev]);
+    addNotification({
+      title: `New ${newTest.category} Posted`,
+      message: `${newTest.subject}: ${newTest.title} (${newTest.testDate}, Max Marks: ${newTest.maxMarks}).`,
+      type: 'academic',
+      targetTab: 'homework_tests',
+      sourceLabel: 'Homework & Tests',
+      roles: ['student', 'parent', 'teacher']
+    });
+  };
+
+  const publishTestResult = (testId: string, obtainedMarks?: number, feedback?: string) => {
+    setTestList(prev => prev.map(t => {
+      if (t.id === testId) {
+        return {
+          ...t,
+          isPublished: true,
+          status: 'completed',
+          obtainedMarks: obtainedMarks !== undefined ? obtainedMarks : (t.obtainedMarks ?? Math.round(t.maxMarks * 0.85)),
+          feedback: feedback || t.feedback || 'Evaluated and officially published by subject educator.'
+        };
+      }
+      return t;
+    }));
+    addNotification({
+      title: 'Test Results Published',
+      message: 'Official evaluation marks are now visible in Student & Parent portals.',
+      type: 'academic',
+      targetTab: 'homework_tests',
+      sourceLabel: 'Homework & Tests',
+      roles: ['student', 'parent', 'teacher']
+    });
+  };
+
+  const enterDemoDashboard = (demoRole: UserRole) => {
+    setRoleState(demoRole);
+    setHasCompletedProfile(prev => ({ ...prev, [demoRole]: true }));
+    setIsProfileSetupActive(false);
+    setIsLanguageSetupActive(false);
+    setIsLandingPage(false);
+    setIsAuthModalOpen(false);
+    setAuthTargetRole(null);
+    setActiveTab('dashboard');
+    addNotification({
+      title: `${demoRole.charAt(0).toUpperCase() + demoRole.slice(1)} Demo Active`,
+      message: `Entered ${demoRole.toUpperCase()} dashboard directly via Quick Demo Access.`,
+      type: 'wellness',
+      targetTab: 'dashboard',
+      sourceLabel: 'Quick Demo Access',
+      roles: [demoRole]
     });
   };
 
@@ -342,14 +424,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     await markNotificationReadApi(id);
   };
 
-  const addNotification = (notif: { title: string; message: string; type?: 'alert' | 'academic' | 'transport' | 'wellness' }) => {
+  const addNotification = (notif: { title: string; message: string; type?: 'alert' | 'academic' | 'transport' | 'wellness' | 'message'; targetTab?: string; sourceLabel?: string; roles?: UserRole[] }) => {
     const newItem: NotificationItem = {
       id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
       title: notif.title,
       message: notif.message,
       timestamp: 'Just now',
       read: false,
-      type: notif.type || 'academic'
+      type: notif.type || 'academic',
+      targetTab: notif.targetTab,
+      sourceLabel: notif.sourceLabel,
+      roles: notif.roles
     };
     setNotifications(prev => [newItem, ...prev]);
   };
@@ -418,9 +503,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       completeProfileSetup,
       homeworkList,
       submitHomework,
+      addHomework,
       testList,
+      addTest,
+      publishTestResult,
       teacherFeedbackList,
-      wellnessDiagnostics
+      wellnessDiagnostics,
+      enterDemoDashboard
     }}>
       {children}
     </AppContext.Provider>

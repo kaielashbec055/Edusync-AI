@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../../context/AppContext';
+import { AttendanceReport } from './AttendanceReport';
 import {
   BookOpen,
   Award,
@@ -26,7 +27,7 @@ import {
 export const ParentAcademicProgressReport: React.FC = () => {
   const { selectedChild, homeworkList, testList, teacherFeedbackList, notifications } = useApp();
   const [showMonthlyPdfModal, setShowMonthlyPdfModal] = useState(false);
-  const [activeReportTab, setActiveReportTab] = useState<'homework' | 'tests' | 'analysis' | 'feedback' | 'notifications'>('homework');
+  const [activeReportTab, setActiveReportTab] = useState<'homework' | 'tests' | 'attendance' | 'analysis' | 'feedback' | 'notifications'>('homework');
 
   // Homework Metrics
   const totalHomework = homeworkList.length;
@@ -149,6 +150,7 @@ export const ParentAcademicProgressReport: React.FC = () => {
         {[
           { key: 'homework', label: 'Homework Progress', icon: <BookOpen className="w-3.5 h-3.5" /> },
           { key: 'tests', label: 'Test Performance', icon: <Award className="w-3.5 h-3.5" /> },
+          { key: 'attendance', label: 'Attendance Details', icon: <CheckSquare className="w-3.5 h-3.5" /> },
           { key: 'analysis', label: 'Performance Analytics', icon: <BarChart2 className="w-3.5 h-3.5" /> },
           { key: 'feedback', label: 'Teacher Feedback', icon: <User className="w-3.5 h-3.5" /> },
           { key: 'notifications', label: 'Academic Alerts', icon: <Bell className="w-3.5 h-3.5" /> }
@@ -171,6 +173,12 @@ export const ParentAcademicProgressReport: React.FC = () => {
       {/* ========================================================================= */}
       {/* SECTION A: HOMEWORK PROGRESS REPORT                                      */}
       {/* ========================================================================= */}
+      {activeReportTab === 'attendance' && (
+        <div className="animate-in fade-in duration-200">
+          <AttendanceReport compact studentName={selectedChild.name} studentGrade={selectedChild.grade} />
+        </div>
+      )}
+
       {activeReportTab === 'homework' && (
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

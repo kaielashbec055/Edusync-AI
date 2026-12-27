@@ -549,37 +549,221 @@ export const MOCK_CIRCULARS: CircularAnnouncement[] = [
 ];
 
 export const MOCK_NOTIFICATIONS: NotificationItem[] = [
+  // STUDENT NOTIFICATIONS
   {
-    id: 'notif_01',
-    title: 'Bus Approaching Stop',
-    message: 'Bus-14 is 5 minutes away from Maple Street Circle (Vance Stop).',
-    timestamp: '10 mins ago',
+    id: 'notif_std_01',
+    title: 'New Homework Assigned',
+    message: 'Newton\'s Laws & Force Equilibrium Problem Set is due on 2026-05-25.',
+    timestamp: '12 mins ago',
     read: false,
-    type: 'transport'
+    type: 'academic',
+    targetTab: 'homework_tests',
+    sourceLabel: 'Homework & Tests',
+    roles: ['student']
   },
   {
-    id: 'notif_02',
-    title: 'New Physics Assignment Graded',
-    message: 'Alex Vance scored 96/100 on Quantum Wave Functions Lab.',
-    timestamp: '2 hours ago',
+    id: 'notif_std_02',
+    title: 'Upcoming Monthly Test Schedule',
+    message: 'Monthly Term Comprehensive Assessment (Science) scheduled for 2026-05-30.',
+    timestamp: '1 hour ago',
     read: false,
-    type: 'academic'
+    type: 'academic',
+    targetTab: 'homework_tests',
+    sourceLabel: 'Homework & Tests',
+    roles: ['student']
   },
   {
-    id: 'notif_03',
-    title: 'Weather Warning Notification',
-    message: 'Heavy rain alert issued. Early bus departure scheduled for 02:30 PM.',
+    id: 'notif_std_03',
+    title: 'School Bus Approaching Stop',
+    message: 'School Bus KA 09 AB 1234 is 10 minutes away from your pickup stop.',
+    timestamp: '15 mins ago',
+    read: false,
+    type: 'transport',
+    targetTab: 'safety',
+    sourceLabel: 'Safety & Bus Tracker',
+    roles: ['student']
+  },
+  {
+    id: 'notif_std_04',
+    title: 'New Quest Badge Unlocked',
+    message: 'You are 1 quiz away from earning +100 XP bonus reward!',
     timestamp: '3 hours ago',
     read: true,
-    type: 'alert'
+    type: 'academic',
+    targetTab: 'achievements',
+    sourceLabel: 'Gamified Quizzes & Badges',
+    roles: ['student']
   },
   {
-    id: 'notif_04',
-    title: 'Gate Pass Approved',
-    message: 'Digital Gate Pass #GP-EDUPULSE-2026 for July 30 approved by Admin.',
+    id: 'notif_std_05',
+    title: 'Daily Wellness Check-In Reminder',
+    message: 'Take a minute to log how you feel today and try 4-7-8 breathing.',
     timestamp: '1 day ago',
     read: true,
-    type: 'wellness'
+    type: 'wellness',
+    targetTab: 'wellness',
+    sourceLabel: 'Mental Wellness',
+    roles: ['student']
+  },
+
+  // PARENT NOTIFICATIONS
+  {
+    id: 'notif_prt_01',
+    title: 'Academic Progress Report Updated',
+    message: 'Aarav Sharma scored 47/50 (94%) in Periodic Unit Assessment 2 - Mathematics.',
+    timestamp: '20 mins ago',
+    read: false,
+    type: 'academic',
+    targetTab: 'academic_report',
+    sourceLabel: 'Academic Progress Report',
+    roles: ['parent']
+  },
+  {
+    id: 'notif_prt_02',
+    title: 'Term Fee Payment Reminder',
+    message: '8th Standard Term II tuition fee ($1,050) invoice is ready for review & receipt.',
+    timestamp: '2 hours ago',
+    read: false,
+    type: 'alert',
+    targetTab: 'fees',
+    sourceLabel: 'Fee Portal & Receipts',
+    roles: ['parent']
+  },
+  {
+    id: 'notif_prt_03',
+    title: 'Child Bus GPS Telemetry Update',
+    message: 'Bus Route 14 departed campus on time. Estimated arrival: 04:05 PM.',
+    timestamp: '30 mins ago',
+    read: false,
+    type: 'transport',
+    targetTab: 'safety',
+    sourceLabel: 'Child Safety & Bus GPS',
+    roles: ['parent']
+  },
+  {
+    id: 'notif_prt_04',
+    title: 'Child Wellness Diagnostic Available',
+    message: 'Weekly emotional telemetry summary & parent guidance updated for Aarav.',
+    timestamp: '5 hours ago',
+    read: true,
+    type: 'wellness',
+    targetTab: 'wellness',
+    sourceLabel: 'Child Wellness Pulse',
+    roles: ['parent']
+  },
+  {
+    id: 'notif_prt_05',
+    title: 'New Message from Class Educator',
+    message: 'Mrs. Ananya Sharma shared preparation tips for the upcoming mid-term exams.',
+    timestamp: '1 day ago',
+    read: true,
+    type: 'message',
+    targetTab: 'communication',
+    sourceLabel: 'Teacher Connect & Circulars',
+    roles: ['parent']
+  },
+
+  // TEACHER NOTIFICATIONS
+  {
+    id: 'notif_tch_01',
+    title: 'Homework Submissions Received',
+    message: '24/32 students submitted Linear Equations & Graphing Worksheet #3.',
+    timestamp: '10 mins ago',
+    read: false,
+    type: 'academic',
+    targetTab: 'homework_tests',
+    sourceLabel: 'Homework & Tests',
+    roles: ['teacher']
+  },
+  {
+    id: 'notif_tch_02',
+    title: 'Substitute Class Attendance Assigned',
+    message: 'Class 5-B CT (Mrs. Rebecca Sterling) is on leave today. Please mark attendance.',
+    timestamp: '35 mins ago',
+    read: false,
+    type: 'alert',
+    targetTab: 'attendance_mgr',
+    sourceLabel: 'Attendance Marker',
+    roles: ['teacher']
+  },
+  {
+    id: 'notif_tch_03',
+    title: 'Unpublished Test Results Pending',
+    message: 'Class Test: English Grammar is awaiting final review & publish to students.',
+    timestamp: '2 hours ago',
+    read: false,
+    type: 'academic',
+    targetTab: 'homework_tests',
+    sourceLabel: 'Homework & Tests',
+    roles: ['teacher']
+  },
+  {
+    id: 'notif_tch_04',
+    title: 'Parent Chat Inquiry',
+    message: 'Priya Sharma asked about the syllabus coverage for Unit Test #3.',
+    timestamp: '4 hours ago',
+    read: true,
+    type: 'message',
+    targetTab: 'communication',
+    sourceLabel: 'Parent Chat & Circulars',
+    roles: ['teacher']
+  },
+  {
+    id: 'notif_tch_05',
+    title: 'Teacher Wellness Check-In',
+    message: 'Weekly mindfulness session reminder for educators in Faculty Lounge.',
+    timestamp: '1 day ago',
+    read: true,
+    type: 'wellness',
+    targetTab: 'wellness',
+    sourceLabel: 'Teacher Wellness',
+    roles: ['teacher']
+  },
+
+  // ADMIN NOTIFICATIONS
+  {
+    id: 'notif_adm_01',
+    title: 'Fleet Telemetry Alert: All Clear',
+    message: 'All 42 school transport buses are active and operating within speed limits.',
+    timestamp: '15 mins ago',
+    read: false,
+    type: 'transport',
+    targetTab: 'safety',
+    sourceLabel: 'Transport Fleet Monitor',
+    roles: ['admin']
+  },
+  {
+    id: 'notif_adm_02',
+    title: 'Staff Leave & Substitution Summary',
+    message: '2 Class Teachers on approved leave today. Relief coverage assigned.',
+    timestamp: '45 mins ago',
+    read: false,
+    type: 'alert',
+    targetTab: 'dashboard',
+    sourceLabel: 'Admin Command Center',
+    roles: ['admin']
+  },
+  {
+    id: 'notif_adm_03',
+    title: 'Circular Ready to Broadcast',
+    message: 'Mid-Term Examination Schedule circular awaits institutional broadcast.',
+    timestamp: '2 hours ago',
+    read: false,
+    type: 'message',
+    targetTab: 'communication',
+    sourceLabel: 'Broadcast Circulars',
+    roles: ['admin']
+  },
+  {
+    id: 'notif_adm_04',
+    title: 'Gate Pass Audit Log Updated',
+    message: 'Digital Gate Pass #GP-EDUPULSE-2026 verified and archived.',
+    timestamp: '1 day ago',
+    read: true,
+    type: 'alert',
+    targetTab: 'safety',
+    sourceLabel: 'Transport Fleet Monitor',
+    roles: ['admin']
   }
 ];
 

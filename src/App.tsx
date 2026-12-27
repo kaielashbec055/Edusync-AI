@@ -27,6 +27,10 @@ import { FeePortalAndReceipts } from './components/fees/FeePortalAndReceipts';
 import { HomeworkAndAssessments } from './components/modules/learning/HomeworkAndAssessments';
 import { ParentAcademicProgressReport } from './components/modules/academics/ParentAcademicProgressReport';
 import { ParentChildWellnessReport } from './components/modules/wellness/ParentChildWellnessReport';
+import { AttendanceMarker } from './components/modules/teacher/AttendanceMarker';
+import { TeacherHomeworkAndTests } from './components/modules/teacher/TeacherHomeworkAndTests';
+import { NotificationsPage } from './components/modules/notifications/NotificationsPage';
+import { AttendanceReport } from './components/modules/academics/AttendanceReport';
 
 const AppContent: React.FC = () => {
   const { role, activeTab, isLandingPage, isProfileSetupActive, isLanguageSetupActive } = useApp();
@@ -75,7 +79,14 @@ const AppContent: React.FC = () => {
         return <SettingsPage />;
 
       case 'homework_tests':
+        if (role === 'teacher') return <TeacherHomeworkAndTests />;
         return <HomeworkAndAssessments />;
+
+      case 'attendance':
+        return <AttendanceReport />;
+
+      case 'notifications':
+        return <NotificationsPage />;
 
       case 'academic_report':
         return <ParentAcademicProgressReport />;
@@ -97,6 +108,7 @@ const AppContent: React.FC = () => {
 
       case 'wellness':
         if (role === 'parent') return <ParentChildWellnessReport />;
+        if (role === 'admin') return <AdminDashboard />;
         return <WellnessDashboard />;
 
       case 'communication':
@@ -108,8 +120,10 @@ const AppContent: React.FC = () => {
         );
 
       case 'class_mgmt':
-      case 'attendance_mgr':
         return <TeacherDashboard />;
+
+      case 'attendance_mgr':
+        return <AttendanceMarker />;
 
       case 'sos_command':
         return <AdminDashboard />;
@@ -148,8 +162,8 @@ const AppContent: React.FC = () => {
       {/* Floating AI Assistant (Fixed Bottom-Right Corner) */}
       <FloatingAIAssistant />
 
-      {/* Global Modals */}
-      <EmergencySOSModal />
+      {/* Global Modals (Emergency SOS excluded for Parent portal) */}
+      {role !== 'parent' && <EmergencySOSModal />}
       <AuthModal />
     </div>
   );
