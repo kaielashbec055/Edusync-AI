@@ -17,7 +17,8 @@ import {
 } from 'lucide-react';
 
 export const TeacherDashboard: React.FC = () => {
-  const { user, setActiveTab } = useApp();
+  const { user, setActiveTab, facultyList, updateFacultySubjectStatus } = useApp();
+  const myFacultyProfile = facultyList[0];
   const [attendance, setAttendance] = useState<Record<string, 'present' | 'absent' | 'late'>>({
     std_101: 'present',
     std_102: 'absent',
@@ -122,6 +123,80 @@ export const TeacherDashboard: React.FC = () => {
       </div>
 
       {/* Attendance Marker Panel */}
+      {/* My Subject Handling Status (Synced live with Admin Faculty Directory) */}
+      {myFacultyProfile && (
+        <div className="p-6 rounded-3xl clay-card space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-purple-100">
+            <div>
+              <h3 className="font-black text-lg text-[#1E1B4B] flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-[#7C3AED]" />
+                <span>My Subject Handling Status</span>
+              </h3>
+              <p className="text-xs text-purple-700 font-medium">
+                Update syllabus status (Completed / Pending / Not Completed). Changes sync live to the Admin Faculty Directory.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab('timetable')}
+              className="text-xs font-black text-[#7C3AED] hover:underline cursor-pointer self-start sm:self-auto"
+            >
+              View My Timetable →
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            {myFacultyProfile.subjectsHandled.map((sh, idx) => (
+              <div key={`${sh.subject}_${sh.classHandled}`} className="p-4 rounded-2xl bg-purple-50/50 border border-purple-100 space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h4 className="font-black text-sm text-[#1E1B4B]">{sh.subject}</h4>
+                    <p className="text-[11px] font-bold text-purple-700">{sh.classHandled}</p>
+                  </div>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-black border whitespace-nowrap ${
+                    sh.status === 'Completed' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' :
+                    sh.status === 'Pending' ? 'bg-amber-100 text-amber-800 border-amber-200' :
+                    'bg-rose-100 text-rose-800 border-rose-200'
+                  }`}>
+                    {sh.status}
+                  </span>
+                </div>
+                <div className="space-y-1">
+                  <div className="flex justify-between text-[10px] font-bold text-slate-600">
+                    <span>Syllabus Progress</span>
+                    <span>{sh.completionPercent}%</span>
+                  </div>
+                  <div className="w-full h-2 bg-purple-100 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${
+                        sh.status === 'Completed' ? 'bg-emerald-500' :
+                        sh.status === 'Pending' ? 'bg-amber-500' : 'bg-rose-500'
+                      }`}
+                      style={{ width: `${sh.completionPercent}%` }}
+                    />
+                  </div>
+                </div>
+                <div className="flex gap-1.5">
+                  {(['Completed', 'Pending', 'Not Completed'] as const).map(st => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => updateFacultySubjectStatus(myFacultyProfile.id, idx, st)}
+                      className={`flex-1 py-1.5 rounded-lg text-[10px] font-black cursor-pointer transition-all ${
+                        sh.status === st
+                          ? st === 'Completed' ? 'bg-emerald-600 text-white' : st === 'Pending' ? 'bg-amber-500 text-white' : 'bg-rose-500 text-white'
+                          : 'bg-white text-slate-600 border border-slate-200 hover:bg-purple-50'
+                      }`}
+                    >
+                      {st === 'Not Completed' ? 'Not Done' : st}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 p-6 rounded-3xl clay-card space-y-4">
           <div className="flex items-center justify-between">

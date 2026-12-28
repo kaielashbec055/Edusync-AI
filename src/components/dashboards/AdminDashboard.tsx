@@ -1,62 +1,72 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import {
-  School,
-  AlertOctagon,
   Users,
   Bus,
   ShieldCheck,
   Radio,
-  FileText,
   Activity,
+  TrendingUp,
+  Send,
   CheckCircle2,
-  AlertTriangle,
-  Zap,
-  TrendingUp
+  BookOpen,
+  ArrowRight
 } from 'lucide-react';
 
 export const AdminDashboard: React.FC = () => {
-  const { user, triggerEmergencyAlert, emergencyAlerts, setIsSosModalOpen } = useApp();
-  const [broadcastMessage, setBroadcastMessage] = useState('');
-  const [broadcastType, setBroadcastType] = useState<'lockdown' | 'weather' | 'medical' | 'general'>('weather');
-  const [alertIssuedSuccess, setAlertIssuedSuccess] = useState(false);
+  const { user, facultyList, setActiveTab, addNotification } = useApp();
+  const [announcementTitle, setAnnouncementTitle] = useState('');
+  const [announcementBody, setAnnouncementBody] = useState('');
+  const [sentSuccess, setSentSuccess] = useState(false);
 
-  const handlePublishEmergencyAlert = (e: React.FormEvent) => {
+  const totalSubjects = facultyList.reduce((acc, f) => acc + f.subjectsHandled.length, 0);
+  const completedSubjects = facultyList.reduce(
+    (acc, f) => acc + f.subjectsHandled.filter(s => s.status === 'Completed').length,
+    0
+  );
+  const pendingSubjects = facultyList.reduce(
+    (acc, f) => acc + f.subjectsHandled.filter(s => s.status === 'Pending').length,
+    0
+  );
+  const notCompletedSubjects = totalSubjects - completedSubjects - pendingSubjects;
+
+  const handleBroadcast = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!broadcastMessage.trim()) return;
-
-    triggerEmergencyAlert({
-      type: broadcastType,
-      title: `${broadcastType.toUpperCase()} ALERT: ${broadcastMessage.slice(0, 30)}...`,
-      message: broadcastMessage,
-      issuedBy: `${user.name} (Principal)`,
-      severity: broadcastType === 'lockdown' ? 'critical' : 'warning'
+    if (!announcementTitle.trim() || !announcementBody.trim()) return;
+    addNotification({
+      title: `Circular: ${announcementTitle.trim()}`,
+      message: announcementBody.trim(),
+      type: 'message',
+      targetTab: 'communication',
+      sourceLabel: 'Broadcast Circulars',
+      roles: ['student', 'parent', 'teacher', 'admin']
     });
-
-    setAlertIssuedSuccess(true);
-    setBroadcastMessage('');
-    setTimeout(() => setAlertIssuedSuccess(false), 3000);
+    setSentSuccess(true);
+    setAnnouncementTitle('');
+    setAnnouncementBody('');
+    setTimeout(() => setSentSuccess(false), 3000);
   };
 
   return (
     <div className="space-y-6">
-      {/* Header Command Banner */}
+      {/* Header Command Banner (All Campus SOS / Emergency Panic removed) */}
       <div className="p-6 rounded-3xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 border border-blue-200 shadow-md text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <span className="px-3 py-1 rounded-full bg-white/20 text-white backdrop-blur-md text-xs font-extrabold flex items-center gap-1.5 w-fit mb-2">
-            <Radio className="w-3.5 h-3.5 text-white animate-pulse" /> Institution Health Command Center
+            <Radio className="w-3.5 h-3.5 text-white" /> Institution Command Center
           </span>
-          <h1 className="text-2xl font-extrabold">Central Admin Command Dashboard</h1>
+          <h1 className="text-2xl font-extrabold">Welcome, {user.name}</h1>
           <p className="text-blue-100 text-xs mt-1 font-medium">
-            EduPulse Operations • 1,240 Students • 86 Staff • 42 Transport Buses Active
+            EduSync Operations • 1,240 Students • {facultyList.length} Featured Faculty • 42 Transport Buses Active
           </p>
         </div>
 
         <button
-          onClick={() => setIsSosModalOpen(true)}
-          className="px-5 py-3 rounded-2xl bg-[#EF4444] hover:bg-rose-600 text-white font-extrabold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer animate-bounce"
+          onClick={() => setActiveTab('faculty')}
+          className="px-5 py-3 rounded-2xl bg-white hover:bg-purple-50 text-[#7C3AED] font-extrabold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
         >
-          <AlertOctagon className="w-5 h-5" /> TRIGGER CAMPUS SOS PANIC
+          <Users className="w-4 h-4" /> View Faculty & Syllabus Status
+          <ArrowRight className="w-4 h-4" />
         </button>
       </div>
 
@@ -97,99 +107,98 @@ export const AdminDashboard: React.FC = () => {
           <p className="text-[11px] text-emerald-600 font-extrabold mt-1">100% On-Time Status</p>
         </div>
 
-        <div className="p-5 rounded-3xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-md">
+        <div
+          onClick={() => setActiveTab('faculty')}
+          className="p-5 rounded-3xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-md cursor-pointer hover:border-purple-300 transition-all"
+        >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500">System Safety</span>
-            <div className="p-2.5 rounded-2xl bg-purple-50 text-[#8B5CF6]">
-              <ShieldCheck className="w-5 h-5" />
+            <span className="text-xs font-bold text-slate-500">Syllabus Progress</span>
+            <div className="p-2.5 rounded-2xl bg-purple-50 text-[#7C3AED]">
+              <BookOpen className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-2xl font-black text-emerald-600 mt-2">Optimal</p>
-          <p className="text-[11px] text-slate-500 font-medium mt-1">Gate Pass Sensors Active</p>
+          <p className="text-2xl font-black text-[#7C3AED] mt-2">{completedSubjects} / {totalSubjects}</p>
+          <p className="text-[11px] text-slate-500 font-medium mt-1">
+            {pendingSubjects} Pending • {notCompletedSubjects} Not Completed
+          </p>
         </div>
       </div>
 
-      {/* Broadcast Emergency Alert Control Console */}
+      {/* Campus Circular Broadcast & Faculty Quick Snapshot */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 p-6 rounded-3xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-md space-y-4">
           <div>
             <h3 className="font-extrabold text-base text-[#1E293B] flex items-center gap-2">
-              <Radio className="w-5 h-5 text-rose-500" />
-              <span>Broadcast Official Campus Emergency Alert</span>
+              <Send className="w-5 h-5 text-[#7C3AED]" />
+              <span>Publish School Circular / Notice</span>
             </h3>
-            <p className="text-xs text-slate-500 font-medium">Sends instant push notification, SMS, and app alert to all Parents, Students, and Teachers.</p>
+            <p className="text-xs text-slate-500 font-medium">Send academic circulars, exam schedules, or general updates to Students, Parents, and Teachers.</p>
           </div>
 
-          <form onSubmit={handlePublishEmergencyAlert} className="space-y-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <form onSubmit={handleBroadcast} className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs">
             <div>
-              <label className="block text-xs font-extrabold text-[#1E293B] mb-1.5">Alert Severity Type</label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {[
-                  { key: 'weather', label: 'Severe Weather', color: 'border-amber-300 text-amber-800 bg-amber-50' },
-                  { key: 'lockdown', label: 'Campus Lockdown', color: 'border-rose-300 text-rose-800 bg-rose-50' },
-                  { key: 'medical', label: 'Medical Alert', color: 'border-blue-300 text-[#4F7CFF] bg-blue-50' },
-                  { key: 'general', label: 'General Announcement', color: 'border-purple-300 text-purple-800 bg-purple-50' }
-                ].map((t) => (
-                  <button
-                    type="button"
-                    key={t.key}
-                    onClick={() => setBroadcastType(t.key as any)}
-                    className={`p-2.5 rounded-xl border text-xs font-extrabold transition-all cursor-pointer ${
-                      broadcastType === t.key ? `${t.color} ring-2 ring-[#4F7CFF]` : 'bg-white border-slate-200 text-slate-600'
-                    }`}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-extrabold text-[#1E293B] mb-1.5">Alert Message Body</label>
-              <textarea
-                value={broadcastMessage}
-                onChange={(e) => setBroadcastMessage(e.target.value)}
-                placeholder="Type emergency alert details (e.g. Heavy rain forecast. Buses departing at 2:30 PM today)..."
-                rows={3}
-                className="w-full bg-white border border-slate-200 rounded-2xl p-3 text-xs text-[#1E293B] placeholder-slate-400 focus:outline-none focus:border-[#4F7CFF] font-medium"
+              <label className="block font-extrabold text-[#1E293B] mb-1">Circular Title</label>
+              <input
+                type="text"
+                value={announcementTitle}
+                onChange={(e) => setAnnouncementTitle(e.target.value)}
+                placeholder="e.g. Term II Parent-Teacher Meeting Schedule"
+                required
+                className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-[#1E293B] font-medium focus:outline-none focus:border-[#7C3AED]"
               />
             </div>
-
-            {alertIssuedSuccess && (
-              <div className="p-3 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-2xl font-extrabold text-xs text-center">
-                ✓ Emergency Broadcast Successfully Dispatched to 1,240 Parents & Staff!
+            <div>
+              <label className="block font-extrabold text-[#1E293B] mb-1">Message Details</label>
+              <textarea
+                value={announcementBody}
+                onChange={(e) => setAnnouncementBody(e.target.value)}
+                placeholder="Write the circular details for parents, students, and educators..."
+                rows={3}
+                required
+                className="w-full bg-white border border-slate-200 rounded-xl p-2.5 text-[#1E293B] font-medium focus:outline-none focus:border-[#7C3AED]"
+              />
+            </div>
+            {sentSuccess && (
+              <div className="p-2.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl font-extrabold text-center flex items-center justify-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4" /> Circular dispatched to all portal notification centers!
               </div>
             )}
-
             <button
               type="submit"
-              className="w-full py-3 bg-[#EF4444] hover:bg-rose-600 text-white font-extrabold text-xs rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 bg-gradient-to-r from-[#7C3AED] to-[#9333EA] text-white font-extrabold rounded-2xl shadow-sm flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Zap className="w-4 h-4" /> DISPATCH EMERGENCY BROADCAST NOW
+              <Send className="w-4 h-4" /> Publish Circular
             </button>
           </form>
         </div>
 
-        {/* Recent Active Alerts Feed */}
+        {/* Faculty Quick Preview */}
         <div className="p-6 rounded-3xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-md space-y-4">
-          <h3 className="font-extrabold text-sm text-[#1E293B] flex items-center gap-2">
-            <FileText className="w-4 h-4 text-[#4F7CFF]" />
-            <span>Active Broadcast Log</span>
-          </h3>
-
-          <div className="space-y-3">
-            {emergencyAlerts.map((alt) => (
-              <div key={alt.id} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase ${
-                    alt.severity === 'critical' ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-amber-100 text-amber-700 border border-amber-200'
-                  }`}>
-                    {alt.type}
-                  </span>
-                  <span className="text-[10px] text-slate-400 font-semibold">{alt.timestamp}</span>
+          <div className="flex items-center justify-between">
+            <h3 className="font-extrabold text-sm text-[#1E293B] flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#7C3AED]" />
+              <span>Faculty Snapshot</span>
+            </h3>
+            <button
+              onClick={() => setActiveTab('faculty')}
+              className="text-xs font-extrabold text-[#7C3AED] hover:underline cursor-pointer"
+            >
+              View All →
+            </button>
+          </div>
+          <div className="space-y-2.5">
+            {facultyList.slice(0, 4).map((f) => (
+              <div key={f.id} className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2.5">
+                  <img src={f.avatar} alt={f.name} className="w-8 h-8 rounded-full object-cover ring-1 ring-purple-200" />
+                  <div>
+                    <p className="font-black text-[#1E293B] leading-tight">{f.name}</p>
+                    <p className="text-[10px] text-slate-500 font-semibold">{f.yearsExperience} yrs • {f.age} yrs old</p>
+                  </div>
                 </div>
-                <h5 className="font-extrabold text-xs text-[#1E293B]">{alt.title}</h5>
-                <p className="text-[11px] text-slate-600 font-medium leading-relaxed">{alt.message}</p>
+                <span className="text-[10px] font-black text-[#7C3AED] bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full">
+                  {f.subjectsHandled.length} sub
+                </span>
               </div>
             ))}
           </div>

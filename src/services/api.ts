@@ -401,11 +401,33 @@ export async function sendAiChatApi(prompt: string, userRole: UserRole): Promise
       };
     }
 
-    // 6. Bus Tracking & Telemetry
-    if (query.includes('bus') || query.includes('eta') || query.includes('location') || query.includes('route') || query.includes('driver')) {
+    // 6. Bus Pass (Student) & Bus Tracking + Help Contacts (Parent/Admin)
+    if (query.includes('bus') || query.includes('pass') || query.includes('eta') || query.includes('route') || query.includes('driver') || query.includes('incharge') || query.includes('validity')) {
+      if (userRole === 'student') {
+        return {
+          text: `🪪 **Your Digital School Bus Pass**:\n\n• **Pass Number**: BP-2026-8A-0842\n• **Validity Date**: Valid until **2026-12-31** (ACTIVE)\n• **Bus & Route**: KA 09 AB 1234 — Route 14 (North Sector Express)\n• **Boarding Stop**: Maple Street Circle (07:45 AM)\n\nIf the validity date crosses today, an automatic **Expiry Intimation** alert appears with renewal contact details.`,
+          suggestedActions: ['Open Bus Pass', 'Open Timetable', 'Open Attendance Calendar']
+        };
+      }
       return {
-        text: `🚌 **Live Bus Telemetry Status (School Bus KA 09 AB 1234)**:\n\n• **Status**: BUS ON THE WAY\n• **Current Location**: Maple Street Circle (Vance Stop)\n• **Distance**: 2.5 km from school\n• **ETA**: 10 minutes\n• **Speed**: 28 km/h (Safe Corridor)\n• **Driver**: Robert Jenkins (Call: +1-555-382-9910)`,
-        suggestedActions: ['Check attendance', 'View today schedule']
+        text: `🚌 **Live Bus Status & Help Contacts**:\n\n• **Bus**: KA 09 AB 1234 (Route 14 — North Sector Express)\n• **Status**: On Time • ETA ~8–10 mins\n• **Bus Incharge**: Mr. Ramesh Kulkarni (**+91 98450 11220**)\n• **Bus Driver**: Robert Jenkins (**+91 98450 38299**)`,
+        suggestedActions: ['Open Timetable', 'Open Attendance Calendar']
+      };
+    }
+
+    // 6b. Faculty & Subject Handling Status
+    if (query.includes('faculty') || query.includes('syllabus') || query.includes('degree') || query.includes('experience') || query.includes('handling status')) {
+      return {
+        text: `👩‍🏫 **Faculty & Subject Handling Status**:\n\n• **Admin** can open **Faculty & Syllabus** in the Menu to inspect every teacher's age, phone number, degree, years of experience, handled classes/subjects, and status (**Completed / Pending / Not Completed**).\n• **Teachers** can update their own subject handling status right on the **Teacher Dashboard**, and it syncs live to Admin!`,
+        suggestedActions: userRole === 'admin' ? ['Open Faculty Directory', 'Open Timetable'] : ['Open Timetable', 'Open Attendance Calendar']
+      };
+    }
+
+    // 6c. Weekly Timetable, Periods & Hours
+    if (query.includes('timetable') || query.includes('period') || query.includes('hours') || query.includes('week')) {
+      return {
+        text: `🗓️ **Weekly Timetable Overview (Monday – Friday)**:\n\n• **Student / Parent View**: **30 periods / week** (**22.5 hours / week** — 45 mins each), with clear subject descriptions explaining what is studied in every class.\n• **Teacher View**: Toggle between **My Subject Periods** (only subjects you handle) and **Class Teacher (Full)** timetable!`,
+        suggestedActions: ['Open Timetable', 'Open Attendance Calendar']
       };
     }
 

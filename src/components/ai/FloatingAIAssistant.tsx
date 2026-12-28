@@ -7,7 +7,7 @@ import { Bot, X, Send, Sparkles, RefreshCw, Zap, Lightbulb } from 'lucide-react'
 
 export const FloatingAIAssistant: React.FC = () => {
   const { isOpen, setIsOpen, messages, isThinking, sendMessage, clearMessages } = useChat();
-  const { role } = useApp();
+  const { role, setActiveTab } = useApp();
   const { t } = useLanguage();
   const [inputText, setInputText] = useState('');
   const endOfMessagesRef = useRef<HTMLDivElement | null>(null);
@@ -24,6 +24,33 @@ export const FloatingAIAssistant: React.FC = () => {
   };
 
   const handleQuickPrompt = (prompt: string) => {
+    const p = prompt.toLowerCase();
+    // Navigate directly if chip refers to a specific module
+    if (p.includes('open timetable') || p.includes('view timetable')) {
+      setActiveTab('timetable');
+      setIsOpen(false);
+      return;
+    }
+    if (p.includes('open attendance') || p.includes('attendance calendar')) {
+      setActiveTab(role === 'teacher' ? 'attendance_mgr' : role === 'parent' ? 'academic_report' : 'attendance');
+      setIsOpen(false);
+      return;
+    }
+    if (p.includes('open bus pass')) {
+      setActiveTab('safety');
+      setIsOpen(false);
+      return;
+    }
+    if (p.includes('open faculty')) {
+      setActiveTab('faculty');
+      setIsOpen(false);
+      return;
+    }
+    if (p.includes('open homework') || p.includes('open tests')) {
+      setActiveTab('homework_tests');
+      setIsOpen(false);
+      return;
+    }
     if (isThinking) return;
     sendMessage(prompt, role);
   };
@@ -32,26 +59,27 @@ export const FloatingAIAssistant: React.FC = () => {
     role === 'teacher'
       ? [
           { label: 'Draft Test Help', query: 'How can I use the AI test draft generator?' },
-          { label: 'Substitute Attendance', query: 'How do I mark substitute attendance for another class?' },
-          { label: 'Teacher Wellness', query: 'Wellness tips for teacher stress' }
+          { label: 'My Timetable', query: 'Show my weekly teaching timetable' },
+          { label: 'Syllabus Status', query: 'How do I update my subject handling status?' }
         ]
       : role === 'parent'
       ? [
-          { label: 'Child Attendance', query: 'Show my child attendance report' },
-          { label: 'Standard Fees', query: 'Show standard-based fee breakdown' },
-          { label: 'Wellness Report', query: 'Show child wellness diagnostic summary' }
+          { label: 'Child Attendance', query: 'Show my child attendance calendar and period-wise report' },
+          { label: 'Bus Contacts', query: 'Show bus incharge and driver contact numbers' },
+          { label: 'Timetable', query: 'Show my child weekly timetable' },
+          { label: 'Standard Fees', query: 'Show standard-based fee breakdown' }
         ]
       : role === 'admin'
       ? [
-          { label: 'Fleet Status', query: 'Where is School Bus KA 09 AB 1234 right now?' },
-          { label: 'Attendance Summary', query: 'Show school attendance summary' },
+          { label: 'Faculty Status', query: 'Show faculty directory and syllabus completion status' },
+          { label: 'Fleet & Contacts', query: 'Show bus incharge and driver contact details' },
           { label: 'Language Guide', query: 'How do I change the site language?' }
         ]
       : [
-          { label: t('chat.photosynthesis', 'Explain Photosynthesis'), query: 'Can you explain photosynthesis in simple words?' },
-          { label: 'Homework & Tests', query: 'Summarize my pending homework and tests' },
-          { label: t('chat.trackBus', 'Track Bus'), query: 'Where is School Bus KA 09 AB 1234 right now?' },
-          { label: t('chat.attendance', 'Attendance'), query: 'Show my attendance report' }
+          { label: 'Bus Pass', query: 'Show my school bus pass number and validity date' },
+          { label: 'Timetable', query: 'Show my weekly timetable and subject descriptions' },
+          { label: t('chat.attendance', 'Attendance'), query: 'Show my attendance calendar and period-wise report' },
+          { label: t('chat.photosynthesis', 'Explain Photosynthesis'), query: 'Can you explain photosynthesis in simple words?' }
         ];
 
   return (

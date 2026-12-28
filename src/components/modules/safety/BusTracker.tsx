@@ -261,7 +261,43 @@ export const BusTracker: React.FC = () => {
                 href={`tel:${MOCK_BUS_TRACKER.driverPhone}`}
                 className="w-full py-3 bg-[#4F7CFF] hover:bg-blue-600 text-white font-extrabold rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Phone className="w-4 h-4" /> Call Driver Hotline
+                <Phone className="w-4 h-4" /> Call Bus Driver ({MOCK_BUS_TRACKER.driverName})
+              </a>
+            </div>
+          </div>
+
+          {/* Bus Help Contacts: Bus Incharge & Bus Driver (For Parent Assistance) */}
+          <div className="p-5 rounded-3xl bg-purple-50/80 border border-purple-200 shadow-md space-y-3">
+            <h3 className="font-extrabold text-sm text-[#1E1B4B] flex items-center gap-2">
+              <Phone className="w-4 h-4 text-[#7C3AED]" />
+              <span>Bus Help Contacts</span>
+            </h3>
+
+            <div className="p-3.5 rounded-2xl bg-white border border-purple-100 space-y-1 text-xs">
+              <span className="text-[10px] font-black uppercase text-[#7C3AED] tracking-wider block">
+                Bus Incharge Contact
+              </span>
+              <p className="font-black text-[#1E1B4B]">Mr. Ramesh Kulkarni</p>
+              <p className="text-[11px] text-slate-500 font-medium">Transport Coordinator • 06:30 AM – 06:30 PM</p>
+              <a
+                href="tel:+919845011220"
+                className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-extrabold text-[11px]"
+              >
+                <Phone className="w-3 h-3" /> +91 98450 11220
+              </a>
+            </div>
+
+            <div className="p-3.5 rounded-2xl bg-white border border-emerald-200 space-y-1 text-xs">
+              <span className="text-[10px] font-black uppercase text-emerald-700 tracking-wider block">
+                Bus Driver Contact
+              </span>
+              <p className="font-black text-[#1E1B4B]">{MOCK_BUS_TRACKER.driverName}</p>
+              <p className="text-[11px] text-slate-500 font-medium">Vehicle: {MOCK_BUS_TRACKER.busNumber} • {MOCK_BUS_TRACKER.routeNumber}</p>
+              <a
+                href={`tel:${MOCK_BUS_TRACKER.driverPhone}`}
+                className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px]"
+              >
+                <Phone className="w-3 h-3" /> {MOCK_BUS_TRACKER.driverPhone}
               </a>
             </div>
           </div>

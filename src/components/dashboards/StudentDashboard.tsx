@@ -33,7 +33,7 @@ import {
 } from 'lucide-react';
 
 export const StudentDashboard: React.FC = () => {
-  const { user, setActiveTab, addMoodEntry, homeworkList, submitHomework, testList } = useApp();
+  const { user, setActiveTab, addMoodEntry, homeworkList, submitHomework, testList, studentBusPass } = useApp();
   const { t } = useLanguage();
   const [selectedMood, setSelectedMood] = useState<number | null>(4); // Happy by default
   const [subjects, setSubjects] = useState<SubjectGrade[]>(MOCK_STUDENT_SUBJECTS);
@@ -621,47 +621,42 @@ export const StudentDashboard: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Right Column: Live Bus Tracking */}
+        {/* Right Column: Digital Bus Pass Summary (Live GPS removed for students) */}
         <motion.div variants={itemVariants} className="space-y-6">
-          {/* Live Bus Tracking Telemetry Widget */}
           <div className="p-6 rounded-3xl clay-card space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-black text-sm text-[#1E1B4B] flex items-center gap-2">
-                <Bus className="w-4 h-4 text-emerald-600 animate-bounce" />
-                <span>Bus Telemetry Tracker</span>
+                <Bus className="w-4 h-4 text-[#7C3AED]" />
+                <span>My School Bus Pass</span>
               </h3>
               <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-                BUS ON THE WAY
+                ACTIVE
               </span>
             </div>
 
-            <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+            <div className="p-4 rounded-2xl bg-purple-50/70 border border-purple-200 space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold text-emerald-900">School Bus KA 09 AB 1234</span>
-                <MapPin className="w-4 h-4 text-emerald-600 animate-pulse" />
+                <span className="text-[10px] font-bold text-purple-700 uppercase">Pass Number</span>
+                <span className="font-black text-[#1E1B4B]">{studentBusPass.passNumber}</span>
               </div>
-
-              <div className="grid grid-cols-3 gap-2 text-center pt-1 border-t border-emerald-200/80">
-                <div>
-                  <span className="text-[10px] font-bold text-emerald-700 uppercase block">ETA</span>
-                  <span className="text-sm font-black text-emerald-950">10 min</span>
-                </div>
-                <div>
-                  <span className="text-[10px] font-bold text-emerald-700 uppercase block">Distance</span>
-                  <span className="text-sm font-black text-emerald-950">2.5 km</span>
-                </div>
-                <div>
-                  <span className="text-[10px] font-bold text-emerald-700 uppercase block">Speed</span>
-                  <span className="text-sm font-black text-emerald-950">28 km/h</span>
-                </div>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold text-purple-700 uppercase">Valid Until</span>
+                <span className="font-black text-emerald-700">{studentBusPass.validUntil}</span>
               </div>
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold text-purple-700 uppercase">Bus & Route</span>
+                <span className="font-bold text-[#1E1B4B]">{studentBusPass.routeNumber} • {studentBusPass.boardingTime}</span>
+              </div>
+              <p className="text-[10px] text-slate-600 font-medium pt-1 border-t border-purple-100">
+                Stop: {studentBusPass.boardingStop}
+              </p>
             </div>
 
             <button
               onClick={() => setActiveTab('safety')}
-              className="w-full py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#9333EA] text-white font-extrabold text-xs transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>View Live Map Tracking</span>
+              <span>View Full Bus Pass & Validity</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

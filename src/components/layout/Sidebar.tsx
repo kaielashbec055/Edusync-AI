@@ -10,18 +10,19 @@ import {
   BookOpen,
   Award,
   CreditCard,
-  AlertOctagon,
-  ChevronRight,
   Bus,
   CheckSquare,
   User,
   Settings,
   Bell,
-  UserCheck
+  UserCheck,
+  CalendarDays,
+  Users,
+  IdCard
 } from 'lucide-react';
 
 export const Sidebar: React.FC = () => {
-  const { role, activeTab, setActiveTab, setIsSosModalOpen, notifications, homeworkList } = useApp();
+  const { role, activeTab, setActiveTab, notifications, homeworkList } = useApp();
   const { t } = useLanguage();
 
   const unreadRoleNotifs = notifications.filter(
@@ -37,8 +38,9 @@ export const Sidebar: React.FC = () => {
           { id: 'dashboard', label: t('menu.studentDashboard', 'Student Dashboard'), icon: <LayoutDashboard className="w-4 h-4" /> },
           { id: 'homework_tests', label: t('menu.homeworkTests', 'Homework & Tests'), icon: <BookOpen className="w-4 h-4" />, badge: pendingHwCount > 0 ? `${pendingHwCount} PENDING` : undefined },
           { id: 'attendance', label: t('menu.myAttendance', 'Attendance'), icon: <UserCheck className="w-4 h-4" /> },
+          { id: 'timetable', label: t('menu.timetable', 'Timetable'), icon: <CalendarDays className="w-4 h-4" /> },
           { id: 'achievements', label: t('menu.quizzes', 'Gamified Quizzes & Badges'), icon: <Award className="w-4 h-4" />, badge: 'GAME' },
-          { id: 'safety', label: t('menu.safety', 'Safety & Bus Tracker'), icon: <Bus className="w-4 h-4" />, badge: 'LIVE' },
+          { id: 'safety', label: t('menu.busPass', 'Bus Pass & Gate Pass'), icon: <IdCard className="w-4 h-4" /> },
           { id: 'wellness', label: t('menu.wellness', 'Mental Wellness'), icon: <HeartPulse className="w-4 h-4" />, badge: 'AI' },
           { id: 'notifications', label: t('nav.notifications', 'Notifications'), icon: <Bell className="w-4 h-4" />, badge: notifBadge },
           { id: 'communication', label: t('menu.communication', 'Messages & Circulars'), icon: <MessageSquare className="w-4 h-4" /> },
@@ -50,6 +52,7 @@ export const Sidebar: React.FC = () => {
         return [
           { id: 'dashboard', label: t('menu.parentDashboard', 'Parent Dashboard'), icon: <LayoutDashboard className="w-4 h-4" /> },
           { id: 'academic_report', label: t('menu.academicReport', 'Academic Progress Report'), icon: <Award className="w-4 h-4" /> },
+          { id: 'timetable', label: t('menu.timetable', 'Timetable'), icon: <CalendarDays className="w-4 h-4" /> },
           { id: 'fees', label: t('menu.fees', 'Fee Portal & Receipts'), icon: <CreditCard className="w-4 h-4" /> },
           { id: 'safety', label: t('menu.parentSafety', 'Child Safety & Bus GPS'), icon: <Bus className="w-4 h-4" />, badge: 'LIVE' },
           { id: 'wellness', label: t('menu.childWellness', 'Child Wellness Pulse'), icon: <HeartPulse className="w-4 h-4" /> },
@@ -63,6 +66,7 @@ export const Sidebar: React.FC = () => {
         return [
           { id: 'dashboard', label: t('menu.teacherDashboard', 'Teacher Dashboard'), icon: <LayoutDashboard className="w-4 h-4" /> },
           { id: 'attendance_mgr', label: t('menu.attendance', 'Attendance Marker'), icon: <CheckSquare className="w-4 h-4" /> },
+          { id: 'timetable', label: t('menu.timetable', 'Timetable'), icon: <CalendarDays className="w-4 h-4" /> },
           { id: 'homework_tests', label: t('menu.homeworkTests', 'Homework & Tests'), icon: <BookOpen className="w-4 h-4" />, badge: 'AI DRAFT' },
           { id: 'safety', label: t('menu.gatePass', 'Gate Pass & Transport'), icon: <Shield className="w-4 h-4" /> },
           { id: 'wellness', label: t('menu.teacherWellness', 'Teacher Wellness Hub'), icon: <HeartPulse className="w-4 h-4" /> },
@@ -75,6 +79,7 @@ export const Sidebar: React.FC = () => {
       case 'admin':
         return [
           { id: 'dashboard', label: t('menu.adminDashboard', 'Admin Command Center'), icon: <LayoutDashboard className="w-4 h-4" /> },
+          { id: 'faculty', label: t('menu.faculty', 'Faculty & Syllabus'), icon: <Users className="w-4 h-4" /> },
           { id: 'safety', label: t('menu.fleet', 'Transport Fleet Monitor'), icon: <Bus className="w-4 h-4" /> },
           { id: 'notifications', label: t('nav.notifications', 'Notifications'), icon: <Bell className="w-4 h-4" />, badge: notifBadge },
           { id: 'communication', label: t('menu.broadcast', 'Broadcast Circulars'), icon: <MessageSquare className="w-4 h-4" /> },
@@ -90,8 +95,8 @@ export const Sidebar: React.FC = () => {
   const navItems = getNavItems();
 
   return (
-    <aside className="w-64 bg-white/70 backdrop-blur-xl border-r border-slate-200/80 hidden lg:flex flex-col justify-between p-4 sticky top-[65px] h-[calc(100vh-65px)] shadow-sm">
-      <div className="space-y-4 overflow-y-auto pr-1">
+    <aside className="w-64 bg-white/70 backdrop-blur-xl border-r border-slate-200/80 hidden lg:flex flex-col p-4 sticky top-[65px] h-[calc(100vh-65px)] shadow-sm">
+      <div className="space-y-4 overflow-y-auto pr-1 flex-1">
         {/* Menu Section */}
         <div className="space-y-1.5">
           <p className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">
@@ -129,30 +134,6 @@ export const Sidebar: React.FC = () => {
           })}
         </div>
       </div>
-
-      {/* Quick Action SOS Widget (Removed from Parent Dashboard as requested) */}
-      {role !== 'parent' && (
-        <motion.div
-          whileHover={{ scale: 1.02 }}
-          className="p-4 rounded-3xl bg-rose-50/80 border border-rose-200 space-y-2.5 shadow-sm mt-3"
-        >
-          <div className="flex items-center gap-2 text-[#EF4444]">
-            <AlertOctagon className="w-4 h-4 animate-bounce" />
-            <span className="text-xs font-extrabold">{t('nav.safetyProtocols', 'Safety Protocols')}</span>
-          </div>
-          <p className="text-[11px] text-slate-600 leading-tight">
-            {t('nav.safetyDesc', 'Instant campus panic alert & live transport tracking system active.')}
-          </p>
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsSosModalOpen(true)}
-            className="w-full py-2.5 bg-[#EF4444] hover:bg-rose-600 text-white rounded-2xl text-xs font-extrabold shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <span>{t('nav.triggerSos', 'Trigger Campus SOS')}</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-          </motion.button>
-        </motion.div>
-      )}
     </aside>
   );
 };

@@ -10,7 +10,11 @@ import {
   Assignment,
   TestAssessment,
   TeacherFeedbackItem,
-  WellnessDiagnosticEntry
+  WellnessDiagnosticEntry,
+  FacultyMember,
+  SubjectHandlingStatus,
+  DailyAttendanceRecord,
+  StudentBusPass
 } from '../types';
 import {
   MOCK_USERS,
@@ -22,7 +26,10 @@ import {
   MOCK_ASSIGNMENTS,
   MOCK_TESTS,
   MOCK_TEACHER_FEEDBACK,
-  MOCK_WELLNESS_DIAGNOSTICS
+  MOCK_WELLNESS_DIAGNOSTICS,
+  MOCK_FACULTY,
+  MOCK_BUS_PASS,
+  generateDefaultAttendanceCalendar
 } from '../mockData/mockData';
 import {
   createGatePassApi,
@@ -83,6 +90,11 @@ interface AppContextType {
   teacherFeedbackList: TeacherFeedbackItem[];
   wellnessDiagnostics: WellnessDiagnosticEntry[];
   enterDemoDashboard: (demoRole: UserRole) => void;
+  facultyList: FacultyMember[];
+  updateFacultySubjectStatus: (facultyId: string, subjectIndex: number, status: SubjectHandlingStatus, completionPercent?: number) => void;
+  studentBusPass: StudentBusPass;
+  attendanceRecords: Record<string, DailyAttendanceRecord>;
+  recordPeriodAttendance: (date: string, periodNumber: number, subject: string, teacher: string, status: 'present' | 'absent') => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -214,6 +226,94 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [testList, setTestList] = useState<TestAssessment[]>(MOCK_TESTS);
   const [teacherFeedbackList] = useState<TeacherFeedbackItem[]>(MOCK_TEACHER_FEEDBACK);
   const [wellnessDiagnostics, setWellnessDiagnostics] = useState<WellnessDiagnosticEntry[]>(MOCK_WELLNESS_DIAGNOSTICS);
+  const [facultyList, setFacultyList] = useState<FacultyMember[]>(MOCK_FACULTY);
+  const [studentBusPass] = useState<StudentBusPass>(MOCK_BUS_PASS);
+  const [attendanceRecords, setAttendanceRecords] = useState<Record<string, DailyAttendanceRecord>>(() => {
+    const now = new Date();
+    return {
+      ...generateDefaultAttendanceCalendar(now.getFullYear(), now.getMonth()),
+      ...generateDefaultAttendanceCalendar(
+        now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear(),
+        now.getMonth() === 0 ? 11 : now.getMonth() - 1
+      )
+    };
+  });
+
+  const updateFacultySubjectStatus = (
+    facultyId: string,
+    subjectIndex: number,
+    status: SubjectHandlingStatus,
+    completionPercent?: number
+  ) => {
+    setFacultyList(prev =>
+      prev.map(fac => {
+        if (fac.id !== facultyId) return fac;
+        const updatedSubjects = fac.subjectsHandled.map((sh, idx) => {
+          if (idx !== subjectIndex) return sh;
+          const pct =
+            completionPercent !== undefined
+              ? completionPercent
+              : status === 'Completed'
+              ? 100
+              : status === 'Pending'
+              ? Math.max(50, Math.min(90, sh.completionPercent))
+              : Math.min(49, sh.completionPercent || 30);
+          return { ...sh, status, completionPercent: pct };
+        });
+        return { ...fac, subjectsHandled: updatedSubjects };
+      })
+    );
+    addNotification({
+      title: 'Subject Handling Status Updated',
+      message: `Faculty syllabus status updated to "${status}". Synced across Teacher & Admin dashboards.`,
+      type: 'academic',
+      targetTab: 'faculty',
+      sourceLabel: 'Faculty & Syllabus',
+      roles: ['admin', 'teacher']
+    });
+  };
+
+  const recordPeriodAttendance = (
+    date: string,
+    periodNumber: number,
+    subject: string,
+    teacher: string,
+    status: 'present' | 'absent'
+  ) => {
+    setAttendanceRecords(prev => {
+      const existing = prev[date] || {
+        date,
+        status: 'present' as const,
+        periods: [
+          { period: 1, time: '09:00 AM', subject: 'Mathematics', teacher: 'Mrs. Ananya Sharma', status: 'present' as const },
+          { period: 2, time: '09:45 AM', subject: 'Physics', teacher: 'Dr. Marcus Thorne', status: 'present' as const },
+          { period: 3, time: '10:45 AM', subject: 'English', teacher: 'Ms. Clara Bennett', status: 'present' as const },
+          { period: 4, time: '11:30 AM', subject: 'Computer Science', teacher: 'Mr. David Zhang', status: 'present' as const },
+          { period: 5, time: '01:00 PM', subject: 'Social Studies', teacher: 'Dr. Harrison Ford', status: 'present' as const },
+          { period: 6, time: '01:45 PM', subject: 'Chemistry', teacher: 'Dr. Elena Rostova', status: 'present' as const }
+        ]
+      };
+      const updatedPeriods = existing.periods.map(p =>
+        p.period === periodNumber ? { ...p, subject: subject || p.subject, teacher: teacher || p.teacher, status } : p
+      );
+      const absentCount = updatedPeriods.filter(p => p.status === 'absent').length;
+      const dayStatus: 'present' | 'absent' | 'late' =
+        absentCount === updatedPeriods.length ? 'absent' : absentCount > 0 ? 'late' : 'present';
+      return {
+        ...prev,
+        [date]: {
+          ...existing,
+          status: dayStatus,
+          note: absentCount === 0
+            ? 'Present for all scheduled periods'
+            : absentCount === updatedPeriods.length
+            ? 'Marked absent for all periods'
+            : `Absent in ${absentCount} period(s) — updated by teacher`,
+          periods: updatedPeriods
+        }
+      };
+    });
+  };
 
   // Fetch initial API data on mount
   useEffect(() => {
@@ -509,7 +609,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       publishTestResult,
       teacherFeedbackList,
       wellnessDiagnostics,
-      enterDemoDashboard
+      enterDemoDashboard,
+      facultyList,
+      updateFacultySubjectStatus,
+      studentBusPass,
+      attendanceRecords,
+      recordPeriodAttendance
     }}>
       {children}
     </AppContext.Provider>

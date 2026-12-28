@@ -183,18 +183,16 @@ export const AuthModal: React.FC = () => {
           <button
             type="button"
             onClick={() => setAuthMode('signin')}
-            className={`flex-1 py-2 rounded-xl font-extrabold transition-all cursor-pointer ${
-              !isRegister ? 'purple-pill-active' : 'text-purple-700 hover:text-purple-900'
-            }`}
+            className={`flex-1 py-2 rounded-xl font-extrabold transition-all cursor-pointer ${!isRegister ? 'purple-pill-active' : 'text-purple-700 hover:text-purple-900'
+              }`}
           >
             Sign In
           </button>
           <button
             type="button"
             onClick={() => setAuthMode('signup')}
-            className={`flex-1 py-2 rounded-xl font-extrabold transition-all cursor-pointer ${
-              isRegister ? 'purple-pill-active' : 'text-purple-700 hover:text-purple-900'
-            }`}
+            className={`flex-1 py-2 rounded-xl font-extrabold transition-all cursor-pointer ${isRegister ? 'purple-pill-active' : 'text-purple-700 hover:text-purple-900'
+              }`}
           >
             Sign Up
           </button>
@@ -235,11 +233,10 @@ export const AuthModal: React.FC = () => {
               key={r.role}
               type="button"
               onClick={() => setSelectedRole(r.role as UserRole)}
-              className={`py-2 px-1 rounded-xl text-xs font-extrabold transition-all flex flex-col items-center gap-1 cursor-pointer ${
-                selectedRole === r.role
-                  ? 'bg-gradient-to-r from-[#7C3AED] to-[#9333EA] text-white shadow-sm'
-                  : 'text-purple-700 hover:text-purple-950'
-              }`}
+              className={`py-2 px-1 rounded-xl text-xs font-extrabold transition-all flex flex-col items-center gap-1 cursor-pointer ${selectedRole === r.role
+                ? 'bg-gradient-to-r from-[#7C3AED] to-[#9333EA] text-white shadow-sm'
+                : 'text-purple-700 hover:text-purple-950'
+                }`}
             >
               {r.icon}
               <span className="text-[10px]">{r.label}</span>
@@ -322,8 +319,8 @@ export const AuthModal: React.FC = () => {
               {loading
                 ? 'Authenticating...'
                 : isRegister
-                ? `Register as ${selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)}`
-                : `Sign In as ${selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)}`}
+                  ? `Register as ${selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)}`
+                  : `Sign In as ${selectedRole.charAt(0).toUpperCase() + selectedRole.slice(1)}`}
             </span>
             <ArrowRight className="w-4 h-4" />
           </button>

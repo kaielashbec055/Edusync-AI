@@ -91,9 +91,10 @@ const SUBJECT_PERIODS = [
 type StatusType = 'present' | 'absent';
 
 export const AttendanceMarker: React.FC = () => {
-  const { user, addNotification } = useApp();
+  const { user, addNotification, recordPeriodAttendance } = useApp();
   const [teacherMode, setTeacherMode] = useState<'class_teacher' | 'subject_teacher'>('class_teacher');
   const [ctScope, setCtScope] = useState<'my_class' | 'other_class'>('my_class');
+  const [selectedCtPeriod, setSelectedCtPeriod] = useState<number>(1);
 
   // Date & Substitute coverage controls
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
@@ -171,15 +172,23 @@ export const AttendanceMarker: React.FC = () => {
     const contextLabel =
       teacherMode === 'class_teacher'
         ? ctScope === 'my_class'
-          ? 'My Class (8th Standard - Section A)'
+          ? `My Class (8th Std - A) • Period ${selectedCtPeriod}`
           : `Substitute Coverage: ${activeOtherClass.label} (${coverageDuration})`
         : `${activePeriod.subject} • ${activePeriod.className} (${activePeriod.period})`;
 
-    setSavedBanner(`Saved ${contextLabel}: ${presentCount} Present, ${absentCount} Absent (${attendancePercent}%).`);
+    // Sync Aarav Sharma (std_101) live into Student & Parent Period-Wise Attendance Calendar!
+    const aaravStatus = getStudentStatus('std_101');
+    const periodNum = teacherMode === 'class_teacher'
+      ? selectedCtPeriod
+      : activePeriod.id === 'p1' ? 1 : activePeriod.id === 'p3' ? 3 : 5;
+    const subjectName = teacherMode === 'class_teacher' ? 'Mathematics' : activePeriod.subject;
+    recordPeriodAttendance(selectedDate, periodNum, subjectName, user.name, aaravStatus);
+
+    setSavedBanner(`Saved ${contextLabel}: ${presentCount} Present, ${absentCount} Absent (${attendancePercent}%). Synced to Student & Parent Calendar!`);
     addNotification({
       title: teacherMode === 'class_teacher' && ctScope === 'other_class'
         ? 'Substitute Class Attendance Logged'
-        : 'Attendance Register Saved',
+        : 'Period-Wise Attendance Saved',
       message: `${contextLabel} — ${presentCount}/${totalCount} Present on ${selectedDate}.`,
       type: 'academic',
       targetTab: 'attendance_mgr',
@@ -264,7 +273,7 @@ export const AttendanceMarker: React.FC = () => {
                 </button>
               </div>
 
-              <div className="flex items-center gap-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2 text-xs">
                 <Calendar className="w-4 h-4 text-[#7C3AED]" />
                 <label className="font-bold text-purple-900">Date:</label>
                 <input
@@ -273,6 +282,17 @@ export const AttendanceMarker: React.FC = () => {
                   onChange={(e) => setSelectedDate(e.target.value)}
                   className="px-3 py-1.5 rounded-xl border border-purple-200 bg-purple-50/50 text-[#1E1B4B] font-bold focus:outline-none focus:border-[#7C3AED]"
                 />
+                {ctScope === 'my_class' && (
+                  <select
+                    value={selectedCtPeriod}
+                    onChange={(e) => setSelectedCtPeriod(Number(e.target.value))}
+                    className="px-3 py-1.5 rounded-xl border border-purple-200 bg-purple-50/50 text-[#1E1B4B] font-bold focus:outline-none"
+                  >
+                    {[1, 2, 3, 4, 5, 6].map(num => (
+                      <option key={num} value={num}>Period {num}</option>
+                    ))}
+                  </select>
+                )}
               </div>
             </div>
 

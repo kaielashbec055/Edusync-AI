@@ -16,7 +16,6 @@ import { ChatModule } from './components/modules/communication/ChatModule';
 import { Announcements } from './components/modules/communication/Announcements';
 import { LandingPage } from './components/modules/landing/LandingPage';
 import { AuthModal } from './components/modules/landing/AuthModal';
-import { EmergencySOSModal } from './components/modules/safety/EmergencySOSModal';
 import { FloatingAIAssistant } from './components/ai/FloatingAIAssistant';
 import { GamifiedLearning } from './components/modules/learning/GamifiedLearning';
 import { ProfileCreationPage } from './components/profile/ProfileCreationPage';
@@ -31,6 +30,9 @@ import { AttendanceMarker } from './components/modules/teacher/AttendanceMarker'
 import { TeacherHomeworkAndTests } from './components/modules/teacher/TeacherHomeworkAndTests';
 import { NotificationsPage } from './components/modules/notifications/NotificationsPage';
 import { AttendanceReport } from './components/modules/academics/AttendanceReport';
+import { TimetableView } from './components/modules/academics/TimetableView';
+import { FacultyDirectory } from './components/modules/admin/FacultyDirectory';
+import { StudentBusPass } from './components/modules/safety/StudentBusPass';
 
 const AppContent: React.FC = () => {
   const { role, activeTab, isLandingPage, isProfileSetupActive, isLanguageSetupActive } = useApp();
@@ -85,6 +87,12 @@ const AppContent: React.FC = () => {
       case 'attendance':
         return <AttendanceReport />;
 
+      case 'timetable':
+        return <TimetableView />;
+
+      case 'faculty':
+        return <FacultyDirectory />;
+
       case 'notifications':
         return <NotificationsPage />;
 
@@ -99,6 +107,14 @@ const AppContent: React.FC = () => {
         return <GamifiedLearning />;
 
       case 'safety':
+        if (role === 'student') {
+          return (
+            <div className="space-y-8">
+              <StudentBusPass />
+              <DigitalGatePass />
+            </div>
+          );
+        }
         return (
           <div className="space-y-8">
             <BusTracker />
@@ -162,8 +178,7 @@ const AppContent: React.FC = () => {
       {/* Floating AI Assistant (Fixed Bottom-Right Corner) */}
       <FloatingAIAssistant />
 
-      {/* Global Modals (Emergency SOS excluded for Parent portal) */}
-      {role !== 'parent' && <EmergencySOSModal />}
+      {/* Global Modals (Emergency SOS completely removed for all profiles) */}
       <AuthModal />
     </div>
   );

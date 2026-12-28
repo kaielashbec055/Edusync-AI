@@ -234,4 +234,70 @@ export interface ChatMessage {
   text: string;
   timestamp: string;
   suggestedActions?: string[];
+  navTarget?: string;
+}
+
+export type SubjectHandlingStatus = 'Completed' | 'Not Completed' | 'Pending';
+
+export interface FacultyMember {
+  id: string;
+  employeeId: string;
+  name: string;
+  avatar: string;
+  age: number;
+  phone: string;
+  email: string;
+  degree: string;
+  yearsExperience: number;
+  isClassTeacherOf?: string;
+  subjectsHandled: {
+    subject: string;
+    classHandled: string;
+    status: SubjectHandlingStatus;
+    completionPercent: number;
+  }[];
+}
+
+export interface PeriodAttendanceItem {
+  period: number;
+  time: string;
+  subject: string;
+  teacher: string;
+  status: 'present' | 'absent';
+}
+
+export interface DailyAttendanceRecord {
+  date: string; // YYYY-MM-DD
+  status: 'present' | 'absent' | 'late';
+  note?: string;
+  periods: PeriodAttendanceItem[];
+}
+
+export interface StudentBusPass {
+  passNumber: string;
+  studentName: string;
+  rollNo: string;
+  grade: string;
+  routeNumber: string;
+  routeName: string;
+  busNumber: string;
+  boardingStop: string;
+  boardingTime: string;
+  issuedDate: string;
+  validUntil: string; // YYYY-MM-DD
+  inchargeName: string;
+  inchargePhone: string;
+  driverName: string;
+  driverPhone: string;
+}
+
+export interface TimetablePeriod {
+  period: number;
+  time: string;
+  durationHours: number;
+  subject: string;
+  teacher: string;
+  room: string;
+  className: string;
+  description: string;
 }

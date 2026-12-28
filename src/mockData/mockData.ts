@@ -14,7 +14,11 @@ import {
   EmergencyAlert,
   CircularAnnouncement,
   NotificationItem,
-  ChatMessage
+  ChatMessage,
+  FacultyMember,
+  StudentBusPass,
+  DailyAttendanceRecord,
+  TimetablePeriod
 } from '../types';
 
 export const MOCK_USERS: Record<string, UserProfile> = {
@@ -796,3 +800,188 @@ export const MOCK_CHAT_MESSAGES: ChatMessage[] = [
     timestamp: 'Today 09:30 AM'
   }
 ];
+
+export const MOCK_FACULTY: FacultyMember[] = [
+  {
+    id: 'fac_01',
+    employeeId: 'TCH-2021-994',
+    name: 'Mrs. Ananya Sharma',
+    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
+    age: 34,
+    phone: '+91 98112 33445',
+    email: 'a.sharma@edusync.edu',
+    degree: 'M.Sc. Applied Mathematics, B.Ed',
+    yearsExperience: 8,
+    isClassTeacherOf: '8th Standard - Section A',
+    subjectsHandled: [
+      { subject: 'Mathematics', classHandled: '8th Standard - A', status: 'Pending', completionPercent: 78 },
+      { subject: 'Mathematics', classHandled: '8th Standard - B', status: 'Completed', completionPercent: 100 },
+      { subject: 'Science (Physics)', classHandled: '9th Standard - A', status: 'Not Completed', completionPercent: 52 }
+    ]
+  },
+  {
+    id: 'fac_02',
+    employeeId: 'TCH-2019-412',
+    name: 'Dr. Marcus Thorne',
+    avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&auto=format&fit=crop&q=80',
+    age: 41,
+    phone: '+91 98220 44110',
+    email: 'm.thorne@edusync.edu',
+    degree: 'Ph.D. Physics, M.Ed',
+    yearsExperience: 14,
+    isClassTeacherOf: '9th Standard - Section A',
+    subjectsHandled: [
+      { subject: 'Physics', classHandled: '8th Standard - A', status: 'Completed', completionPercent: 100 },
+      { subject: 'Physics', classHandled: '10th Standard - A', status: 'Pending', completionPercent: 84 }
+    ]
+  },
+  {
+    id: 'fac_03',
+    employeeId: 'TCH-2020-587',
+    name: 'Mrs. Rebecca Sterling',
+    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80',
+    age: 37,
+    phone: '+91 98450 77231',
+    email: 'r.sterling@edusync.edu',
+    degree: 'M.Sc. Mathematics, B.Ed',
+    yearsExperience: 11,
+    isClassTeacherOf: '5th Standard - Section B',
+    subjectsHandled: [
+      { subject: 'Algebra & Geometry', classHandled: '5th Standard - B', status: 'Pending', completionPercent: 72 },
+      { subject: 'Mathematics', classHandled: '7th Standard - A', status: 'Completed', completionPercent: 100 }
+    ]
+  },
+  {
+    id: 'fac_04',
+    employeeId: 'TCH-2022-719',
+    name: 'Ms. Clara Bennett',
+    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80',
+    age: 29,
+    phone: '+91 99001 66543',
+    email: 'c.bennett@edusync.edu',
+    degree: 'M.A. English Literature, B.Ed',
+    yearsExperience: 5,
+    subjectsHandled: [
+      { subject: 'English Literature', classHandled: '8th Standard - A', status: 'Completed', completionPercent: 100 },
+      { subject: 'Grammar & Composition', classHandled: '6th Standard - A', status: 'Not Completed', completionPercent: 48 }
+    ]
+  },
+  {
+    id: 'fac_05',
+    employeeId: 'TCH-2017-205',
+    name: 'Mr. David Zhang',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+    age: 39,
+    phone: '+91 97412 88309',
+    email: 'd.zhang@edusync.edu',
+    degree: 'M.Tech Computer Science',
+    yearsExperience: 12,
+    isClassTeacherOf: '7th Standard - Section A',
+    subjectsHandled: [
+      { subject: 'Computer Science', classHandled: '8th Standard - A', status: 'Completed', completionPercent: 100 },
+      { subject: 'AI & Robotics Lab', classHandled: '9th Standard - A', status: 'Pending', completionPercent: 68 }
+    ]
+  }
+];
+
+export const MOCK_BUS_PASS: StudentBusPass = {
+  passNumber: 'BP-2026-8A-0842',
+  studentName: 'Aarav Sharma',
+  rollNo: 'STD-2026-0842',
+  grade: '8th Standard - Section A',
+  routeNumber: 'Route 14',
+  routeName: 'North Sector Express',
+  busNumber: 'KA 09 AB 1234',
+  boardingStop: 'Maple Street Circle (Vance Stop)',
+  boardingTime: '07:45 AM',
+  issuedDate: '2026-01-10',
+  validUntil: '2026-12-31',
+  inchargeName: 'Mr. Ramesh Kulkarni (Transport Incharge)',
+  inchargePhone: '+91 98450 11220',
+  driverName: 'Robert Jenkins',
+  driverPhone: '+91 98450 38299'
+};
+
+export const WEEKLY_TIMETABLE: Record<string, TimetablePeriod[]> = {
+  Monday: [
+    { period: 1, time: '09:00 AM - 09:45 AM', durationHours: 0.75, subject: 'Mathematics', teacher: 'Mrs. Ananya Sharma', room: 'Room 201', className: '8th Standard - A', description: 'Quadratic equations, algebraic factoring, and word problem strategies.' },
+    { period: 2, time: '09:45 AM - 10:30 AM', durationHours: 0.75, subject: 'Physics', teacher: 'Dr. Marcus Thorne', room: 'Room 305', className: '8th Standard - A', description: 'Newton’s Laws of Motion, inertia, momentum, and free-body diagrams.' },
+    { period: 3, time: '10:45 AM - 11:30 AM', durationHours: 0.75, subject: 'English Literature', teacher: 'Ms. Clara Bennett', room: 'Room 102', className: '8th Standard - A', description: 'Prose comprehension, vocabulary building, and analytical essay writing.' },
+    { period: 4, time: '11:30 AM - 12:15 PM', durationHours: 0.75, subject: 'Computer Science', teacher: 'Mr. David Zhang', room: 'Lab 2', className: '8th Standard - A', description: 'Python loops, conditional logic, and introductory algorithm design.' },
+    { period: 5, time: '01:00 PM - 01:45 PM', durationHours: 0.75, subject: 'Social Studies', teacher: 'Dr. Harrison Ford', room: 'Room 104', className: '8th Standard - A', description: 'Industrial Revolution timeline, trade corridors, and civic governance.' },
+    { period: 6, time: '01:45 PM - 02:30 PM', durationHours: 0.75, subject: 'Chemistry', teacher: 'Dr. Elena Rostova', room: 'Chem Lab', className: '8th Standard - A', description: 'Balancing chemical equations, acids, bases, and neutralization labs.' }
+  ],
+  Tuesday: [
+    { period: 1, time: '09:00 AM - 09:45 AM', durationHours: 0.75, subject: 'Physics', teacher: 'Dr. Marcus Thorne', room: 'Room 305', className: '8th Standard - A', description: 'Universal law of gravitation, free fall numericals, and weight vs mass.' },
+    { period: 2, time: '09:45 AM - 10:30 AM', durationHours: 0.75, subject: 'Mathematics', teacher: 'Mrs. Ananya Sharma', room: 'Room 201', className: '8th Standard - A', description: 'Linear equations, slope-intercept graphing, and intersection points.' },
+    { period: 3, time: '10:45 AM - 11:30 AM', durationHours: 0.75, subject: 'Social Studies', teacher: 'Dr. Harrison Ford', room: 'Room 104', className: '8th Standard - A', description: 'World geography, maritime straits, and natural resource distribution.' },
+    { period: 4, time: '11:30 AM - 12:15 PM', durationHours: 0.75, subject: 'English Literature', teacher: 'Ms. Clara Bennett', room: 'Room 102', className: '8th Standard - A', description: 'Shakespearean sonnets, poetic devices, meter, and rhyme analysis.' },
+    { period: 5, time: '01:00 PM - 01:45 PM', durationHours: 0.75, subject: 'Chemistry', teacher: 'Dr. Elena Rostova', room: 'Chem Lab', className: '8th Standard - A', description: 'Periodic table trends, valency, and ionic vs covalent bonding.' },
+    { period: 6, time: '01:45 PM - 02:30 PM', durationHours: 0.75, subject: 'Art & Craft', teacher: 'Ms. Meera Nair', room: 'Studio 1', className: '8th Standard - A', description: 'Perspective sketching, color theory, and creative design projects.' }
+  ],
+  Wednesday: [
+    { period: 1, time: '09:00 AM - 09:45 AM', durationHours: 0.75, subject: 'Mathematics', teacher: 'Mrs. Ananya Sharma', room: 'Room 201', className: '8th Standard - A', description: 'Triangles, congruence theorems, and Pythagoras theorem proofs.' },
+    { period: 2, time: '09:45 AM - 10:30 AM', durationHours: 0.75, subject: 'Computer Science', teacher: 'Mr. David Zhang', room: 'Lab 2', className: '8th Standard - A', description: 'Functions, debugging exercises, and mini web-app logic.' },
+    { period: 3, time: '10:45 AM - 11:30 AM', durationHours: 0.75, subject: 'Chemistry', teacher: 'Dr. Elena Rostova', room: 'Chem Lab', className: '8th Standard - A', description: 'Redox reactions and hands-on pH indicator lab experiment.' },
+    { period: 4, time: '11:30 AM - 12:15 PM', durationHours: 0.75, subject: 'English Literature', teacher: 'Ms. Clara Bennett', room: 'Room 102', className: '8th Standard - A', description: 'Grammar drills: direct & indirect speech, clauses, and editing.' },
+    { period: 5, time: '01:00 PM - 01:45 PM', durationHours: 0.75, subject: 'Physics', teacher: 'Dr. Marcus Thorne', room: 'Room 305', className: '8th Standard - A', description: 'Work, energy, power theorems, and conservation of mechanical energy.' },
+    { period: 6, time: '01:45 PM - 02:30 PM', durationHours: 0.75, subject: 'Physical Education', teacher: 'Coach Vikram', room: 'Ground', className: '8th Standard - A', description: 'Athletics, teamwork drills, flexibility, and fitness assessment.' }
+  ],
+  Thursday: [
+    { period: 1, time: '09:00 AM - 09:45 AM', durationHours: 0.75, subject: 'English Literature', teacher: 'Ms. Clara Bennett', room: 'Room 102', className: '8th Standard - A', description: 'Debate skills, persuasive speech structure, and oral presentation.' },
+    { period: 2, time: '09:45 AM - 10:30 AM', durationHours: 0.75, subject: 'Mathematics', teacher: 'Mrs. Ananya Sharma', room: 'Room 201', className: '8th Standard - A', description: 'Polynomial division, remainder theorem, and factor theorem practice.' },
+    { period: 3, time: '10:45 AM - 11:30 AM', durationHours: 0.75, subject: 'Physics', teacher: 'Dr. Marcus Thorne', room: 'Room 305', className: '8th Standard - A', description: 'Wave optics, reflection/refraction laws, and ray diagram labs.' },
+    { period: 4, time: '11:30 AM - 12:15 PM', durationHours: 0.75, subject: 'Social Studies', teacher: 'Dr. Harrison Ford', room: 'Room 104', className: '8th Standard - A', description: 'Modern constitutional rights, parliamentary systems, and case studies.' },
+    { period: 5, time: '01:00 PM - 01:45 PM', durationHours: 0.75, subject: 'Computer Science', teacher: 'Mr. David Zhang', room: 'Lab 2', className: '8th Standard - A', description: 'HTML/CSS structure and interactive student project workshop.' },
+    { period: 6, time: '01:45 PM - 02:30 PM', durationHours: 0.75, subject: 'Library & Research', teacher: 'Ms. Harper', room: 'Library', className: '8th Standard - A', description: 'Independent reading, research citation skills, and wellness check-ins.' }
+  ],
+  Friday: [
+    { period: 1, time: '09:00 AM - 09:45 AM', durationHours: 0.75, subject: 'Chemistry', teacher: 'Dr. Elena Rostova', room: 'Chem Lab', className: '8th Standard - A', description: 'Carbon compounds basics, combustion, and everyday materials.' },
+    { period: 2, time: '09:45 AM - 10:30 AM', durationHours: 0.75, subject: 'Social Studies', teacher: 'Dr. Harrison Ford', room: 'Room 104', className: '8th Standard - A', description: 'Map labeling workshop and historical source interpretation.' },
+    { period: 3, time: '10:45 AM - 11:30 AM', durationHours: 0.75, subject: 'Mathematics', teacher: 'Mrs. Ananya Sharma', room: 'Room 201', className: '8th Standard - A', description: 'Weekly problem-solving clinic, mock quiz review, and doubt clearing.' },
+    { period: 4, time: '11:30 AM - 12:15 PM', durationHours: 0.75, subject: 'Physics', teacher: 'Dr. Marcus Thorne', room: 'Room 305', className: '8th Standard - A', description: 'Sound waves, frequency, amplitude, and acoustic lab demo.' },
+    { period: 5, time: '01:00 PM - 01:45 PM', durationHours: 0.75, subject: 'English Literature', teacher: 'Ms. Clara Bennett', room: 'Room 102', className: '8th Standard - A', description: 'Creative writing workshop and weekly grammar quiz.' },
+    { period: 6, time: '01:45 PM - 02:30 PM', durationHours: 0.75, subject: 'Science Club / STEM', teacher: 'Mr. David Zhang', room: 'Maker Lab', className: '8th Standard - A', description: 'Hands-on robotics kit assembly and group innovation challenges.' }
+  ]
+};
+
+export function generateDefaultAttendanceCalendar(year: number, monthIndex: number): Record<string, DailyAttendanceRecord> {
+  const records: Record<string, DailyAttendanceRecord> = {};
+  const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+  const basePeriods = [
+    { period: 1, time: '09:00 AM', subject: 'Mathematics', teacher: 'Mrs. Ananya Sharma' },
+    { period: 2, time: '09:45 AM', subject: 'Physics', teacher: 'Dr. Marcus Thorne' },
+    { period: 3, time: '10:45 AM', subject: 'English', teacher: 'Ms. Clara Bennett' },
+    { period: 4, time: '11:30 AM', subject: 'Computer Science', teacher: 'Mr. David Zhang' },
+    { period: 5, time: '01:00 PM', subject: 'Social Studies', teacher: 'Dr. Harrison Ford' },
+    { period: 6, time: '01:45 PM', subject: 'Chemistry', teacher: 'Dr. Elena Rostova' }
+  ];
+
+  const today = new Date();
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dt = new Date(year, monthIndex, d);
+    const dow = dt.getDay();
+    if (dow === 0 || dow === 6) continue; // skip weekends
+    if (year === today.getFullYear() && monthIndex === today.getMonth() && d > today.getDate()) continue;
+
+    const key = `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const isAbsentDay = d === 9 || d === 18;
+    const isPartialDay = d === 14;
+
+    records[key] = {
+      date: key,
+      status: isAbsentDay ? 'absent' : isPartialDay ? 'late' : 'present',
+      note: isAbsentDay
+        ? (d === 9 ? 'Mild fever (Medical note approved)' : 'Family appointment (Leave approved)')
+        : isPartialDay
+        ? 'Arrived late — missed Period 1'
+        : 'Present for all scheduled periods',
+      periods: basePeriods.map(p => ({
+        ...p,
+        status: isAbsentDay ? 'absent' : isPartialDay && p.period === 1 ? 'absent' : 'present'
+      }))
+    };
+  }
+  return records;
+}
